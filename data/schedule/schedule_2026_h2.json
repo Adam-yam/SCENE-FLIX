@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T09:58:41Z",
+  "updated": "2026-11-29T11:58:35Z",
   "events": [
     {
       "date": "2026-07-06",
@@ -6314,6 +6314,21 @@
       "endTimeHidden": false
     },
     {
+      "id": "1149817",
+      "date": "2026-12-29",
+      "time": "",
+      "title": "MC <2026 MBC 방송연예대상>",
+      "detail": "2026.12.29 – 2026.12.30",
+      "type": "broadcast",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/cbd450c9",
+      "location": "",
+      "allDay": true,
+      "start": "2026-12-29T00:00:00+09:00",
+      "end": "2026-12-30T00:00:00+09:00",
+      "endTimeHidden": true
+    },
+    {
       "id": "1139134",
       "date": "2026-12-30",
       "time": "",
@@ -6327,6 +6342,21 @@
       "start": "2026-11-03T00:00:00+09:00",
       "end": "2026-12-31T00:00:00+09:00",
       "endTimeHidden": false
+    },
+    {
+      "id": "1149817",
+      "date": "2026-12-30",
+      "time": "",
+      "title": "MC <2026 MBC 방송연예대상>",
+      "detail": "2026.12.29 – 2026.12.30",
+      "type": "broadcast",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/cbd450c9",
+      "location": "",
+      "allDay": true,
+      "start": "2026-12-29T00:00:00+09:00",
+      "end": "2026-12-30T00:00:00+09:00",
+      "endTimeHidden": true
     },
     {
       "id": "1139134",
