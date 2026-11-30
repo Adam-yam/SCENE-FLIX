@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T09:58:39Z",
+  "updated": "2026-11-30T11:58:42Z",
   "events": [
     {
       "date": "2026-07-06",
@@ -5763,6 +5763,21 @@
       "start": "2026-11-30T10:30:00+09:00",
       "end": "2026-12-04T23:59:00+09:00",
       "endTimeHidden": false
+    },
+    {
+      "id": "1150348",
+      "date": "2026-11-30",
+      "time": "20:00",
+      "title": "BASE NOTE",
+      "detail": "",
+      "type": "broadcast",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/09309a63",
+      "location": "",
+      "allDay": false,
+      "start": "2026-11-30T20:00:00+09:00",
+      "end": "2026-11-30T20:08:00+09:00",
+      "endTimeHidden": true
     },
     {
       "id": "1139134",
