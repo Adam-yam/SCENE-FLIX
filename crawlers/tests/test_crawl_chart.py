@@ -106,14 +106,14 @@ class ChartTests(unittest.TestCase):
     def test_all_failed_preserves_bytes(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'chart.json'; raw = json.dumps(previous()); path.write_text(raw)
-            with patch.object(c, 'OUTPUT_PATH', str(path)), patch.object(c, 'PLATFORM_FETCHERS', {'melon': Mock(side_effect=RuntimeError('offline'))}):
+            with patch.object(c, 'OUTPUT_PATH', str(path)), patch.object(c, 'FALLBACK_FETCHERS', {}), patch.object(c, 'PLATFORM_FETCHERS', {'melon': Mock(side_effect=RuntimeError('offline'))}):
                 self.assertEqual(c.main(), 1)
                 self.assertEqual(path.read_text(), raw)
 
     def test_success_empty_drops_old_failure_keeps_old(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'chart.json'; path.write_text(json.dumps(previous()))
-            with patch.object(c, 'OUTPUT_PATH', str(path)), patch.object(c, 'PLATFORM_FETCHERS', {'melon': Mock(side_effect=RuntimeError('offline')), 'apple_music': lambda: []}):
+            with patch.object(c, 'OUTPUT_PATH', str(path)), patch.object(c, 'FALLBACK_FETCHERS', {}), patch.object(c, 'PLATFORM_FETCHERS', {'melon': Mock(side_effect=RuntimeError('offline')), 'apple_music': lambda: []}):
                 self.assertEqual(c.main(), 0)
             result = json.loads(path.read_text())
             self.assertEqual(result['platformStatus']['melon']['status'], 'stale')
@@ -133,6 +133,91 @@ class ChartTests(unittest.TestCase):
         response.json.return_value = {'results': [{'artistName': 'Other', 'trackName': 'Love Attack', 'artworkUrl100': 'wrong'}]}
         with patch.object(c.SESSION, 'get', return_value=response):
             self.assertEqual(c.fetch_album_image_itunes('RESCENE', 'Love Attack'), '')
+
+    def run_main(self, fetchers, fallbacks, prior=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'chart.json'
+            if prior is not None: path.write_text(json.dumps(prior))
+            with patch.object(c, 'OUTPUT_PATH', str(path)), patch.object(c, 'PLATFORM_FETCHERS', fetchers), patch.object(c, 'FALLBACK_FETCHERS', fallbacks):
+                code = c.main()
+            return code, json.loads(path.read_text()) if path.exists() else None
+
+    def test_fallback_used_when_primary_fails(self):
+        def second():
+            c.set_source('melon', 'https://example.com', 'TOP100')
+            return [entry(3)]
+        code, result = self.run_main({'melon': Mock(side_effect=RuntimeError('boom'))}, {'melon': [Mock(side_effect=ValueError('x')), second]})
+        status = result['platformStatus']['melon']
+        self.assertEqual(code, 0)
+        self.assertEqual(status['status'], 'ok')
+        self.assertEqual(status['method'], 'fallback2')
+        self.assertEqual([a['ok'] for a in status['attempts']], [False, False, True])
+        self.assertIn('boom', status['attempts'][0]['error'])
+        self.assertEqual(result['songs'][0]['ranks']['melon']['rank'], 3)
+
+    def test_fresh_fallback_beats_outdated_primary(self):
+        old = c.datetime.now(c.KST) - c.timedelta(hours=30)
+        def primary():
+            c.set_source('melon', 'https://example.com/a', 'TOP100', moment=old)
+            return [entry(9)]
+        def fresh():
+            c.set_source('melon', 'https://example.com/b', 'TOP100', moment=c.datetime.now(c.KST))
+            return [entry(2)]
+        _, result = self.run_main({'melon': primary}, {'melon': [fresh]})
+        status = result['platformStatus']['melon']
+        self.assertEqual((status['status'], status['method']), ('ok', 'fallback1'))
+        self.assertEqual(result['songs'][0]['ranks']['melon']['rank'], 2)
+
+    def test_outdated_everywhere_stays_stale_with_newest_data(self):
+        old = c.datetime.now(c.KST) - c.timedelta(hours=30)
+        def primary():
+            c.set_source('melon', 'https://example.com/a', 'TOP100', moment=old)
+            return [entry(9)]
+        _, result = self.run_main({'melon': primary}, {'melon': [Mock(side_effect=RuntimeError('down'))]})
+        status = result['platformStatus']['melon']
+        self.assertEqual((status['status'], status['reason'], status['method']), ('stale', 'source_outdated', 'primary'))
+
+    def test_all_methods_failed_records_attempts(self):
+        _, result = self.run_main({'melon': Mock(side_effect=RuntimeError('a')), 'apple_music': lambda: []}, {'melon': [Mock(side_effect=RuntimeError('b'))]}, previous())
+        status = result['platformStatus']['melon']
+        self.assertEqual((status['status'], status['reason']), ('stale', 'fetch_failed'))
+        self.assertEqual([a['method'] for a in status['attempts']], ['primary', 'fallback1'])
+
+    def test_bugs_page_date_variants(self):
+        self.assertEqual(c.bugs_page_date(None, 'currentPeriodStartDate : new Date(2026, 12-1, 1)').day, 1)
+        self.assertEqual(c.bugs_page_date(None, 'currentPeriodStartDate : new Date(2026, 12-1, 1)').month, 12)
+        self.assertEqual(c.bugs_page_date(None, 'currentPeriodStartDate: new Date(2026, 11, 3)').month, 12)
+        doc = c.html.fromstring('<div><span class="date">2026.12.01</span></div>')
+        self.assertEqual(c.bugs_page_date(doc, 'no script').month, 12)
+        with self.assertRaises(ValueError): c.bugs_page_date(c.html.fromstring('<div></div>'), 'nothing')
+
+    def test_bugs_daily_api(self):
+        tracks = [dict(track_id=i, track_title=f'Song {i}', artists=[{'artist_nm': 'RESCENE' if i == 4 else 'Other'}], list_attr={'rank': i, 'rank_last': i + 1, 'rank_code': 'N'}, album={'image': {'path': '/x.jpg'}}) for i in range(1, 101)]
+        data = {'list': tracks, 'info': {'start_dt': 1795878000000}}
+        with patch.object(c, 'request_json', return_value=data):
+            rows = c.fetch_bugs_daily_api()
+        self.assertEqual((rows[0]['rank'], rows[0]['previousRank']), (4, 5))
+        self.assertEqual(c.SOURCE_META['bugs_daily']['sourceDatePrecision'], 'date')
+
+    def test_apple_itunes_fallback(self):
+        entries = [{'id': {'attributes': {'im:id': str(i)}}, 'im:name': {'label': 'Love Attack' if i == 7 else f'Song {i}'}, 'im:artist': {'label': 'RESCENE' if i == 7 else 'Other'}, 'im:image': [{'label': 'https://a/55x55bb.jpg'}, {'label': 'https://a/170x170bb.jpg'}]} for i in range(1, 101)]
+        response = Mock()
+        response.json.return_value = {'feed': {'updated': {'label': '2026-12-01T05:00:00-07:00'}, 'entry': entries}}
+        with patch.object(c.SESSION, 'get', return_value=response):
+            rows = c.fetch_apple_music_itunes()
+        self.assertEqual(rows[0]['rank'], 7)
+        self.assertIn('600x600bb', rows[0]['albumImageUrl'])
+        response.json.return_value = {'feed': {'updated': {'label': '2026-12-01T05:00:00-07:00'}, 'entry': entries[:50]}}
+        with patch.object(c.SESSION, 'get', return_value=response):
+            with self.assertRaises(ValueError): c.fetch_apple_music_itunes()
+
+    def test_melon_web_fallback_parses_rows(self):
+        rows = ''.join(f'<tr data-song-no="{i}"><td><span class="rank">{i}</span><span class="rank_wrap" title="순위 동일"></span></td><td><div class="rank01"><span><a>{"Love Attack" if i == 3 else f"Song {i}"}</a></span></div><div class="rank02"><a>{"RESCENE" if i == 3 else "Other"}</a></div></td></tr>' for i in range(1, 101))
+        page = f'<span class="yyyymmdd"><span class="year">2026.12.01</span></span><span class="hhmm"><span class="hour">20:00</span></span><table>{rows}</table>'
+        with patch.object(c, 'request_html', return_value=(c.html.fromstring(page), page)):
+            result = c.fetch_melon_web()
+        self.assertEqual((result[0]['rank'], result[0]['previousRank']), (3, 3))
+        self.assertEqual(c.SOURCE_META['melon']['sourceUpdatedAt'], '2026-12-01T20:00:00+09:00')
 
     def test_corrupt_previous_not_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
