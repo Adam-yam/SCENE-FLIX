@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T07:58:44Z",
+  "updated": "2026-12-01T11:58:40Z",
   "events": [
     {
       "date": "2026-07-06",
@@ -5966,6 +5966,21 @@
       "allDay": false,
       "start": "2026-12-01T13:30:00+09:00",
       "end": "2026-12-01T13:30:00+09:00",
+      "endTimeHidden": true
+    },
+    {
+      "id": "1150750",
+      "date": "2026-12-01",
+      "time": "19:00",
+      "title": "안원잘부",
+      "detail": "",
+      "type": "broadcast",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/4cf07e45",
+      "location": "",
+      "allDay": false,
+      "start": "2026-12-01T19:00:00+09:00",
+      "end": "2026-12-01T19:20:00+09:00",
       "endTimeHidden": true
     },
     {
