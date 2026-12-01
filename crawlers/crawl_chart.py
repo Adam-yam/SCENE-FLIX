@@ -325,8 +325,7 @@ def fetch_genie():
     return results
 
 
-def fetch_vibe():
-    url = "https://apis.naver.com/vibeWeb/musicapiweb/vibe/v1/chart/track/total?start=1&display=100"
+def fetch_vibe(url="https://apis.naver.com/vibeWeb/musicapiweb/vibe/v1/chart/track/total?start=1&display=100", user_agent=None):
     headers = {
         **COMMON_HEADERS,
         "Referer": "https://vibe.naver.com/",
@@ -334,6 +333,8 @@ def fetch_vibe():
         "Accept": "application/json, text/plain, */*",
         "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
     }
+    if user_agent:
+        headers["User-Agent"] = user_agent
     data = request_json(url, headers=headers)
     tracks = data.get("response", {}).get("result", {}).get("chart", {}).get("items", {}).get("tracks", [])
     validate_chart(tracks, 100, [(x.get("rank") or {}).get("currentRank") for x in tracks], [x.get("trackId") for x in tracks])
@@ -400,9 +401,9 @@ def fetch_bugs():
     return results
 
 
-def fetch_flo():
+def fetch_flo(headers=None):
     url = "https://api.music-flo.com/display/v1/browser/chart/1/list?mixYn=N"
-    headers = {
+    headers = headers or {
         "User-Agent": "okhttp/4.9.2",
         "x-gm-app-name": "FLO",
         "x-gm-app-version": "",
@@ -437,13 +438,14 @@ def fetch_flo():
             "isNew": is_new,
         })
     return results
-def fetch_youtube_music():
+def fetch_youtube_music(client_version="0.2", gl="US", hl="en", flags=True):
     url = "https://charts.youtube.com/youtubei/v1/browse"
+    query = "chart_params_type=WEEK&perspective=CHART&" + ("flags=viral_video_chart&" if flags else "") + "selected_chart=TRACKS&chart_params_id=weekly:0:0:kr"
     body = {"browseId": "FEmusic_analytics_charts_home",
             "context": {"capabilities": {}, "client": {"clientName": "WEB_MUSIC_ANALYTICS",
-                "clientVersion": "0.2", "gl": "US", "hl": "en", "theme": "MUSIC"},
+                "clientVersion": client_version, "gl": gl, "hl": hl, "theme": "MUSIC"},
                 "request": {"internalExperimentFlags": []}},
-            "query": "chart_params_type=WEEK&perspective=CHART&flags=viral_video_chart&selected_chart=TRACKS&chart_params_id=weekly:0:0:kr"}
+            "query": query}
     response = SESSION.post(url, params={"alt": "json"},
                             json=body, headers=COMMON_HEADERS, timeout=20)
     response.raise_for_status()
@@ -563,6 +565,159 @@ def fetch_apple_music():
     } for rank, item in enumerate(items, 1) if is_rescene(item["artistName"])]
 
 
+def fetch_melon_web():
+    url = "https://www.melon.com/chart/index.htm"
+    doc, _ = request_html(url)
+    day = node_text(doc, '//span[@class="yyyymmdd"]//text()')
+    hour = node_text(doc, '//span[@class="hhmm"]//text()')
+    moment = datetime.strptime(day + " " + hour, "%Y.%m.%d %H:%M").replace(tzinfo=KST)
+    rows = []
+    for row in doc.xpath("//tr[@data-song-no]"):
+        rank = positive_rank(node_text(row, './/span[normalize-space(@class)="rank"]/text()'))
+        if rank is None:
+            raise ValueError("Invalid Melon web rank")
+        change = node_text(row, './/span[@class="rank_wrap"]/@title')
+        amount = re.search(r"\d+", change)
+        direction = "up" if "상승" in change else "down" if "하락" in change else "same" if "동일" in change else "new" if "진입" in change else "unknown"
+        rows.append({"id": row.get("data-song-no"), "rank": rank,
+            "songName": node_text(row, './/div[contains(@class,"rank01")]//a/text()'),
+            "artistName": node_text(row, './/div[contains(@class,"rank02")]/a/text()'),
+            "albumImageUrl": node_text(row, './/a[contains(@class,"image_typeAll")]/img/@src'),
+            **html_change(rank, direction, amount[0] if amount else None)})
+    validate_chart(rows, 100, [r["rank"] for r in rows], [r["id"] for r in rows])
+    set_source("melon", url, "TOP100", moment=moment)
+    return [{k: v for k, v in r.items() if k != "id"} for r in rows if is_rescene(r["artistName"])]
+
+
+def fetch_genie_web():
+    url = "https://www.genie.co.kr/chart/top200?rtm=Y"
+    rows, period = [], None
+    for page in range(1, 5):
+        doc, _ = request_html(url + f"&pg={page}")
+        if not doc.xpath('//a[contains(concat(" ",normalize-space(@class)," ")," current ") and contains(@href,"rtm=Y")]'):
+            raise ValueError("Genie response is not a realtime chart")
+        stamp = " ".join(filter(None, [node_text(doc, '//span[@class="get-date"]//text()'), node_text(doc, '//span[@class="get-time"]//text()')]))
+        if period and stamp != period:
+            raise ValueError("Genie web pages belong to different chart hours")
+        period = stamp
+        page_rows = doc.xpath("//tr[@songid]")
+        if len(page_rows) != 50:
+            raise ValueError("Incomplete Genie web page")
+        for row in page_rows:
+            rank = positive_rank(node_text(row, './/td[@class="number"]/text()'))
+            if rank is None:
+                raise ValueError("Invalid Genie web rank")
+            direction = "unknown"
+            for name, mapped in (("rank-up", "up"), ("rank-down", "down"), ("rank-none", "same"), ("rank-new", "new")):
+                if row.xpath('.//td[@class="number"]//span[@class="' + name + '"]'):
+                    direction = mapped
+                    break
+            amount = node_text(row, './/td[@class="number"]//span[@class="rank-up" or @class="rank-down"]/text()')
+            cover = node_text(row, './/a[@class="cover"]/img/@src')
+            rows.append({"id": row.get("songid"), "rank": rank,
+                "songName": node_text(row, './/a[contains(concat(" ",normalize-space(@class)," ")," title ")]/text()'),
+                "artistName": node_text(row, './/a[contains(concat(" ",normalize-space(@class)," ")," artist ")]/text()'),
+                "albumImageUrl": urllib.parse.urljoin(url, cover) if cover else "",
+                **html_change(rank, direction, amount)})
+    validate_chart(rows, 200, [r["rank"] for r in rows], [r["id"] for r in rows])
+    set_source("genie", url, "실시간 TOP200", period=period or None)
+    return [{k: v for k, v in r.items() if k != "id"} for r in rows if is_rescene(r["artistName"])]
+
+
+def bugs_web_rows(doc):
+    rows = []
+    for row in doc.xpath("//tr[@trackid]"):
+        rank = positive_rank(node_text(row, './/div[@class="ranking"]/strong/text()'))
+        if rank is None:
+            raise ValueError("Invalid Bugs web rank")
+        flags = node_text(row, './/p[contains(concat(" ",normalize-space(@class)," ")," change ")]/@class').split()
+        direction = next((k for k in ("up", "down", "new") if k in flags), "same" if "none" in flags or "duration" in flags else "unknown")
+        amount = node_text(row, './/p[contains(@class,"change")]/em/text()')
+        rows.append({"id": row.get("trackid"), "rank": rank,
+            "songName": node_text(row, './/p[@class="title"]/a/text()'),
+            "artistName": node_text(row, './/p[@class="artist"]/a[not(contains(@class,"more"))]/text()'),
+            "albumImageUrl": node_text(row, './/a[@class="thumbnail"]/img/@src'),
+            **html_change(rank, direction, amount)})
+    return rows
+
+
+def fetch_bugs_web():
+    url = "https://music.bugs.co.kr/chart/track/realtime/total"
+    doc, text = request_html(url)
+    rows = bugs_web_rows(doc)
+    validate_chart(rows, 100, [r["rank"] for r in rows], [r["id"] for r in rows])
+    period = node_text(doc, '//*[contains(@class,"chartPeriod") or contains(@class,"date")]//text()')
+    set_source("bugs", url, "실시간 TOP100", period=period or None)
+    return [{k: v for k, v in r.items() if k != "id"} for r in rows if is_rescene(r["artistName"])]
+
+
+def bugs_page_date(doc, text):
+    match = re.search(r"currentPeriodStartDate\s*:\s*new Date\(\s*(\d{4})\s*,\s*(\d+)\s*(-\s*1)?\s*,\s*(\d+)\s*\)", text)
+    if match:
+        year, month, offset, day = match.groups()
+        return datetime(int(year), int(month) + (0 if offset else 1), int(day), tzinfo=KST)
+    for chunk in (node_text(doc, '//*[contains(@class,"date") or contains(@class,"period")]//text()'), text[:60000]):
+        found = re.search(r"(20\d{2})[.\-/](\d{1,2})[.\-/](\d{1,2})", chunk)
+        if found:
+            return datetime(*map(int, found.groups()), tzinfo=KST)
+    raise ValueError("Bugs daily chart date not found")
+
+
+def fetch_bugs_daily_web_tolerant():
+    url = "https://music.bugs.co.kr/chart/track/day/total"
+    doc, text = request_html(url)
+    moment = bugs_page_date(doc, text)
+    rows = bugs_web_rows(doc)
+    return finish_daily("bugs_daily", url, rows, 100, moment, moment.strftime("%Y.%m.%d"))
+
+
+def fetch_bugs_daily_api():
+    url = "https://m.bugs.co.kr/api/getChartTrack"
+    headers = {**COMMON_HEADERS, "Referer": "https://music.bugs.co.kr/", "Content-Type": "application/x-www-form-urlencoded"}
+    data = request_json(url, headers=headers, data={"meta_type": "track", "period_tp": "day", "svc_type": "20151", "size": "100"})
+    tracks = data.get("list", [])
+    validate_chart(tracks, 100, [(x.get("list_attr") or {}).get("rank") for x in tracks], [x.get("track_id") for x in tracks])
+    moment = timestamp_ms(data.get("info", {}).get("start_dt"))
+    rows = []
+    for track in tracks:
+        attr = track.get("list_attr") or {}
+        rank = positive_rank(attr.get("rank"))
+        image_path = ((track.get("album") or {}).get("image") or {}).get("path", "")
+        rows.append({"id": track.get("track_id"), "rank": rank,
+            "songName": track.get("track_title", ""),
+            "artistName": ", ".join(a.get("artist_nm", "") for a in track.get("artists") or []),
+            "albumImageUrl": f"https://image.bugsm.co.kr/album/images/350{image_path}" if image_path else "",
+            "previousRank": positive_rank(attr.get("rank_last")),
+            "isNew": explicit_new(attr.get("rank_code")), "isReentry": False})
+    return finish_daily("bugs_daily", url, rows, 100, datetime(moment.year, moment.month, moment.day, tzinfo=KST), moment.strftime("%Y.%m.%d"))
+
+
+def fetch_apple_music_itunes():
+    url = "https://itunes.apple.com/kr/rss/topsongs/limit=100/json"
+    response = SESSION.get(url, headers=COMMON_HEADERS, timeout=15)
+    response.raise_for_status()
+    feed = response.json().get("feed", {})
+    items = require_items(feed.get("entry"))
+    if len(items) != 100:
+        raise ValueError("Expected the complete iTunes Korea top 100 feed")
+    ids = [((x.get("id") or {}).get("attributes") or {}).get("im:id") for x in items]
+    if any(not i for i in ids) or len(set(ids)) != len(ids):
+        raise ValueError("Missing or duplicate iTunes chart IDs")
+    stamp = (feed.get("updated") or {}).get("label")
+    moment = parse_source_date(stamp)
+    set_source("apple_music", url, "한국 인기곡 TOP100", moment=moment, rows=[str(i) for i in ids])
+    results = []
+    for rank, item in enumerate(items, 1):
+        artist = (item.get("im:artist") or {}).get("label", "")
+        if not is_rescene(artist):
+            continue
+        images = item.get("im:image") or []
+        image = (images[-1] or {}).get("label", "") if images else ""
+        results.append({"songName": (item.get("im:name") or {}).get("label", ""), "artistName": artist,
+            "albumImageUrl": re.sub(r"/\d+x\d+bb", "/600x600bb", image), "rank": rank, "previousRank": None, "isNew": None})
+    return results
+
+
 PLATFORM_FETCHERS = {
     "melon": fetch_melon,
     "genie": fetch_genie,
@@ -575,6 +730,24 @@ PLATFORM_FETCHERS = {
     "melon_daily": fetch_melon_daily,
     "genie_daily": fetch_genie_daily,
     "bugs_daily": fetch_bugs_daily,
+}
+
+
+FALLBACK_FETCHERS = {
+    "melon": [fetch_melon_web],
+    "genie": [fetch_genie_web],
+    "vibe": [
+        lambda: fetch_vibe("https://apis.naver.com/vibeWeb/musicapiweb/vibe/v1/chart/track/total"),
+        lambda: fetch_vibe(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"),
+    ],
+    "bugs": [fetch_bugs_web],
+    "flo": [lambda: fetch_flo({"User-Agent": COMMON_HEADERS["User-Agent"], "Origin": "https://www.music-flo.com", "Referer": "https://www.music-flo.com/", "x-gm-app-name": "WEB"})],
+    "youtube_music": [
+        lambda: fetch_youtube_music(client_version="2.0"),
+        lambda: fetch_youtube_music(client_version="2.0", gl="KR", hl="ko", flags=False),
+    ],
+    "apple_music": [fetch_apple_music_itunes],
+    "bugs_daily": [fetch_bugs_daily_web_tolerant, fetch_bugs_daily_api],
 }
 
 
@@ -713,30 +886,50 @@ def main():
     success_count = 0
     for name, fetcher in PLATFORM_FETCHERS.items():
         old_status = previous.get("platformStatus", {}).get(name, {})
-        try:
-            entries = fetcher()
-            metadata = SOURCE_META.get(name, {})
-            freshness = source_freshness(name, metadata, clock)
-            old_date, new_date = old_status.get("sourceUpdatedAt"), metadata.get("sourceUpdatedAt")
-            if old_date and new_date and parse_source_date(new_date) < parse_source_date(old_date):
-                raise ValueError("Source chart date went backwards")
+        attempts, outdated = [], None
+        chosen = None
+        for index, method in enumerate([fetcher, *FALLBACK_FETCHERS.get(name, [])]):
+            label = "primary" if index == 0 else f"fallback{index}"
+            SOURCE_META.pop(name, None)
+            try:
+                entries = method()
+                metadata = dict(SOURCE_META.get(name, {}))
+                freshness = source_freshness(name, metadata, clock)
+                old_date, new_date = old_status.get("sourceUpdatedAt"), metadata.get("sourceUpdatedAt")
+                if old_date and new_date and parse_source_date(new_date) < parse_source_date(old_date):
+                    raise ValueError("Source chart date went backwards")
+                attempts.append({"method": label, "ok": True})
+                candidate = (entries, metadata, freshness, label)
+                if freshness == "outdated":
+                    outdated = outdated or candidate
+                    continue
+                chosen = candidate
+                break
+            except Exception as error:
+                attempts.append({"method": label, "ok": False, "error": f"{type(error).__name__}: {error}"[:200]})
+                print(f"[{name}] {label} failed: {error}", file=sys.stderr)
+        chosen = chosen or outdated
+        if chosen:
+            entries, metadata, freshness, label = chosen
             if name == "apple_music":
+                SOURCE_META["apple_music"] = metadata
                 apple_previous_ranks(entries, previous)
                 metadata["previousRankBasis"] = "previous_distinct_successful_snapshot"
             results[name] = entries
             statuses[name] = {**metadata, "status": "stale" if freshness == "outdated" else "ok",
                               "freshness": freshness, "lastSuccessAt": now, "lastAttemptAt": now,
-                              "reason": "source_outdated" if freshness == "outdated" else None}
+                              "reason": "source_outdated" if freshness == "outdated" else None,
+                              "method": label, "attempts": attempts}
             success_count += 1
-            print(f"[{name}] {len(entries)} RESCENE track(s) found")
-        except Exception as error:
+            print(f"[{name}] {len(entries)} RESCENE track(s) found via {label}")
+        else:
             results[name] = previous_entries(previous, name)
             had_previous = bool(results[name] or old_status.get("lastSuccessAt") or
                                 (not old_status and name in previous.get("platforms", [])))
             statuses[name] = {**old_status, "status": "stale" if had_previous else "unavailable",
                               "lastSuccessAt": old_status.get("lastSuccessAt", previous.get("updatedAt") if had_previous else None),
-                              "lastAttemptAt": now, "reason": "fetch_failed"}
-            print(f"[{name}] failed; keeping previous data: {error}", file=sys.stderr)
+                              "lastAttemptAt": now, "reason": "fetch_failed", "attempts": attempts}
+            print(f"[{name}] all methods failed; keeping previous data", file=sys.stderr)
     if not success_count:
         print("All chart requests failed; chart.json unchanged", file=sys.stderr)
         return 1
