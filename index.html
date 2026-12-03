@@ -32563,5 +32563,72 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
 
 })();
 </script>
+<style id="entry-popup-styles">
+@keyframes epFade{from{opacity:0}to{opacity:1}}
+@keyframes epIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+#entryPopup{position:fixed;inset:0;z-index:calc(var(--z-modal) + 1);display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.5);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+#entryPopup.open{display:flex;animation:epFade .25s ease both}
+#entryPopup .ep-box{position:relative;display:flex;width:min(92vw,720px);max-height:90vh;background:var(--glass-bg,var(--surf));color:var(--text);border:1px solid var(--glass-border);border-radius:22px;box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-highlight);backdrop-filter:blur(32px) saturate(1.6);-webkit-backdrop-filter:blur(32px) saturate(1.6);overflow:hidden;animation:epIn .42s cubic-bezier(.32,.72,0,1) both}
+#entryPopup .ep-media{flex-shrink:0;width:300px;padding:10px}
+#entryPopup .ep-img{display:block;width:100%;height:auto;border-radius:14px;background:#5b5757;box-shadow:0 0 0 1px var(--glass-border)}
+#entryPopup .ep-content{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:26px 26px 22px 18px}
+#entryPopup .ep-eyebrow{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin:0 0 14px;padding:4px 10px 4px 8px;border-radius:999px;background:var(--glass-fill);border:1px solid var(--glass-border);font-size:.68rem;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+#entryPopup .ep-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+#entryPopup .ep-title{margin:0 0 10px;font-size:1.3rem;font-weight:700;letter-spacing:-.025em;line-height:1.3}
+#entryPopup .ep-body{margin:0 0 22px;font-size:.86rem;line-height:1.7;letter-spacing:-.005em;color:var(--muted);white-space:pre-line}
+#entryPopup .ep-btn{display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--glass-border);background:var(--glass-fill);color:var(--muted);font-family:var(--font-sans);font-size:.8rem;font-weight:600;letter-spacing:-.005em;text-decoration:none;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s cubic-bezier(.32,.72,0,1),filter .18s ease}
+#entryPopup .ep-btn:hover{background:var(--glass-fill-h);color:var(--text)}
+#entryPopup .ep-btn:active{transform:scale(.97)}
+#entryPopup .ep-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#entryPopup .ep-btn.primary{margin-bottom:8px;border-color:transparent;color:#fff;font-size:.86rem;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff) 0%,var(--accent) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+#entryPopup .ep-btn.primary:hover{color:#fff;filter:brightness(1.08);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff) 0%,var(--accent) 100%)}
+#entryPopup .ep-arrow{font-size:.95em;opacity:.85}
+#entryPopup .ep-actions{display:flex;gap:8px}
+#entryPopup .ep-actions .ep-btn{flex:1;height:38px;font-size:.76rem;font-weight:500}
+@media (max-width:560px){
+#entryPopup .ep-box{flex-direction:column;width:min(92vw,380px);overflow-y:auto}
+#entryPopup .ep-media{width:100%;padding:10px 10px 0;box-sizing:border-box}
+#entryPopup .ep-img{max-height:36vh;object-fit:contain}
+#entryPopup .ep-content{padding:18px 18px 18px}
+#entryPopup .ep-title{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){#entryPopup.open,#entryPopup .ep-box{animation:none}#entryPopup .ep-btn{transition:none}}
+</style>
+<div id="entryPopup" role="dialog" aria-modal="true" aria-labelledby="entryPopupTitle">
+  <div class="ep-box">
+    <div class="ep-media"><img class="ep-img" src="image/interview.jpg" alt="운영자 Adam님 인터뷰"></div>
+    <div class="ep-content">
+      <span class="ep-eyebrow">SCENE-FLIX X 온리센느</span>
+      <h2 class="ep-title" id="entryPopupTitle">인터뷰가 나왔습니다</h2>
+      <p class="ep-body" id="entryPopupBody">제가 처음 해보는 인터뷰라 확실히 새롭고 신기한 느낌이었습니다.
+앞으로도 많은 관심 부탁드립니다.</p>
+      <a class="ep-btn primary" id="entryPopupLink" href="https://www.instagram.com/p/DgfC5XMEl4R/" target="_blank" rel="noopener noreferrer">인터뷰 보러가기 <span class="ep-arrow" aria-hidden="true">↗</span></a>
+      <div class="ep-actions">
+        <button type="button" class="ep-btn" id="entryPopupSkip">하루동안 보지않기</button>
+        <button type="button" class="ep-btn" id="entryPopupOk">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY="scene-entry-popup-hide-until";
+  var el=document.getElementById("entryPopup");
+  if(!el)return;
+  try{if(Number(localStorage.getItem(KEY))>Date.now())return;}catch(e){}
+  function close(){el.classList.remove("open");document.removeEventListener("keydown",onKey);}
+  function onKey(e){if(e.key==="Escape")close();}
+  document.getElementById("entryPopupOk").addEventListener("click",close);
+  document.getElementById("entryPopupLink").addEventListener("click",close);
+  document.getElementById("entryPopupSkip").addEventListener("click",function(){
+    try{localStorage.setItem(KEY,String(Date.now()+24*60*60*1000));}catch(e){}
+    close();
+  });
+  el.addEventListener("click",function(e){if(e.target===el)close();});
+  document.addEventListener("keydown",onKey);
+  el.classList.add("open");
+  document.getElementById("entryPopupLink").focus();
+})();
+</script>
 </body>
 </html>
