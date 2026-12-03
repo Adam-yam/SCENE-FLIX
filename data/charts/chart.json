@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T23:01:11.527455+09:00",
+  "updatedAt": "2026-12-04T00:01:07.578696+09:00",
   "platforms": [
     "melon",
     "genie",
@@ -18,11 +18,11 @@
       "source": "https://m2.melon.com/m6/chart/ent/songChartList.json",
       "chartLabel": "TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-03T23:00:00+09:00",
+      "sourceUpdatedAt": "2026-12-04T00:00:00+09:00",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-03T23:01:11.527455+09:00",
-      "lastAttemptAt": "2026-12-03T23:01:11.527455+09:00",
+      "lastSuccessAt": "2026-12-04T00:01:07.578696+09:00",
+      "lastAttemptAt": "2026-12-04T00:01:07.578696+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -36,11 +36,11 @@
       "source": "https://app.genie.co.kr/chart/j_RealTimeRankSongList.json?pg=1&pgsize=100",
       "chartLabel": "실시간 TOP200",
       "sourceKind": "first_party",
-      "sourcePeriod": "23:00",
+      "sourcePeriod": "00:00",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-03T23:01:11.527455+09:00",
-      "lastAttemptAt": "2026-12-03T23:01:11.527455+09:00",
+      "lastSuccessAt": "2026-12-04T00:01:07.578696+09:00",
+      "lastAttemptAt": "2026-12-04T00:01:07.578696+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -58,8 +58,8 @@
       "sourcePeriod": "12월 3일 오전 7시 업데이트",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-03T23:01:11.527455+09:00",
-      "lastAttemptAt": "2026-12-03T23:01:11.527455+09:00",
+      "lastSuccessAt": "2026-12-04T00:01:07.578696+09:00",
+      "lastAttemptAt": "2026-12-04T00:01:07.578696+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -73,11 +73,11 @@
       "source": "https://m.bugs.co.kr/api/getChartTrack",
       "chartLabel": "실시간 TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-03T23:00:00+09:00",
+      "sourceUpdatedAt": "2026-12-04T00:00:00+09:00",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-03T23:01:11.527455+09:00",
-      "lastAttemptAt": "2026-12-03T23:01:11.527455+09:00",
+      "lastSuccessAt": "2026-12-04T00:01:07.578696+09:00",
+      "lastAttemptAt": "2026-12-04T00:01:07.578696+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -91,11 +91,11 @@
       "source": "https://api.music-flo.com/display/v1/browser/chart/1/list?mixYn=N",
       "chartLabel": "24시간 집계 TOP100",
       "sourceKind": "first_party",
-      "sourcePeriod": "24시간 집계 (23시 기준)",
+      "sourcePeriod": "24시간 집계 (00시 기준)",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-03T23:01:11.527455+09:00",
-      "lastAttemptAt": "2026-12-03T23:01:11.527455+09:00",
+      "lastSuccessAt": "2026-12-04T00:01:07.578696+09:00",
+      "lastAttemptAt": "2026-12-04T00:01:07.578696+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -115,7 +115,7 @@
       "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-11-19T20:00:51.945899+09:00",
-      "lastAttemptAt": "2026-12-03T23:01:11.527455+09:00",
+      "lastAttemptAt": "2026-12-04T00:01:07.578696+09:00",
       "reason": "fetch_failed",
       "attempts": [
         {
@@ -145,8 +145,8 @@
       "verification": "not_compared_with_official",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-03T23:01:11.527455+09:00",
-      "lastAttemptAt": "2026-12-03T23:01:11.527455+09:00",
+      "lastSuccessAt": "2026-12-04T00:01:07.578696+09:00",
+      "lastAttemptAt": "2026-12-04T00:01:07.578696+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -160,25 +160,19 @@
       "source": "https://rss.applemarketingtools.com/api/v2/kr/music/most-played/100/songs.json",
       "chartLabel": "한국 인기곡 TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-03T13:01:23+00:00",
+      "sourceUpdatedAt": "2026-12-03T15:01:13+00:00",
       "sourceRevision": "acbf33b2385317ad7e321dc331cb8b835a7a28e7638a3213c2c509c918d2eb2e",
       "previousRankBasis": "previous_distinct_successful_snapshot",
-      "status": "stale",
+      "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-03T22:01:01.986352+09:00",
-      "lastAttemptAt": "2026-12-03T23:01:11.527455+09:00",
-      "reason": "fetch_failed",
+      "lastSuccessAt": "2026-12-04T00:01:07.578696+09:00",
+      "lastAttemptAt": "2026-12-04T00:01:07.578696+09:00",
+      "reason": null,
       "method": "primary",
       "attempts": [
         {
           "method": "primary",
-          "ok": false,
-          "error": "ConnectionError: HTTPSConnectionPool(host='rss.marketingtools.apple.com', port=443): Max retries exceeded with url: /api/v2/kr/music/most-played/100/songs.json (Caused by ReadTimeoutError(\"HTTPSConnec"
-        },
-        {
-          "method": "fallback1",
-          "ok": false,
-          "error": "ValueError: Chart response has no valid track list"
+          "ok": true
         }
       ]
     },
@@ -191,8 +185,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-03T23:01:11.527455+09:00",
-      "lastAttemptAt": "2026-12-03T23:01:11.527455+09:00",
+      "lastSuccessAt": "2026-12-04T00:01:07.578696+09:00",
+      "lastAttemptAt": "2026-12-04T00:01:07.578696+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -206,13 +200,13 @@
       "source": "https://www.genie.co.kr/chart/top200?ditc=D&rtm=N",
       "chartLabel": "일간 TOP200",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-03T00:00:00+09:00",
-      "sourcePeriod": "2026.12.03",
+      "sourceUpdatedAt": "2026-12-04T00:00:00+09:00",
+      "sourcePeriod": "2026.12.04",
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-03T23:01:11.527455+09:00",
-      "lastAttemptAt": "2026-12-03T23:01:11.527455+09:00",
+      "lastSuccessAt": "2026-12-04T00:01:07.578696+09:00",
+      "lastAttemptAt": "2026-12-04T00:01:07.578696+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -231,8 +225,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-03T23:01:11.527455+09:00",
-      "lastAttemptAt": "2026-12-03T23:01:11.527455+09:00",
+      "lastSuccessAt": "2026-12-04T00:01:07.578696+09:00",
+      "lastAttemptAt": "2026-12-04T00:01:07.578696+09:00",
       "reason": null,
       "method": "fallback2",
       "attempts": [
@@ -260,14 +254,14 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg?4d6b5106b27f2c41c45ed4957be82cee/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 4,
+          "rank": 2,
           "previousRank": 4,
           "isNew": false,
           "isReentry": false
         },
         "genie": {
-          "rank": 5,
-          "previousRank": 6,
+          "rank": 15,
+          "previousRank": 5,
           "isNew": null,
           "isReentry": false
         },
@@ -278,13 +272,13 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 6,
-          "previousRank": 7,
+          "rank": 9,
+          "previousRank": 6,
           "isNew": false,
           "isReentry": false
         },
         "flo": {
-          "rank": 8,
+          "rank": 9,
           "previousRank": 8,
           "isNew": false,
           "isReentry": false
@@ -339,8 +333,8 @@
           "isReentry": false
         },
         "genie": {
-          "rank": 10,
-          "previousRank": 9,
+          "rank": 33,
+          "previousRank": 10,
           "isNew": null,
           "isReentry": false
         },
@@ -351,14 +345,14 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 13,
-          "previousRank": 14,
+          "rank": 12,
+          "previousRank": 13,
           "isNew": false,
           "isReentry": false
         },
         "flo": {
-          "rank": 12,
-          "previousRank": 13,
+          "rank": 14,
+          "previousRank": 12,
           "isNew": false,
           "isReentry": false
         },
@@ -406,14 +400,14 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/118/75/116/11875116_20250701165641_500.jpg?86da3088c776a346e926b1b4052f227c/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 8,
-          "previousRank": 10,
+          "rank": 9,
+          "previousRank": 8,
           "isNew": false,
           "isReentry": false
         },
         "genie": {
-          "rank": 42,
-          "previousRank": 24,
+          "rank": 41,
+          "previousRank": 42,
           "isNew": null,
           "isReentry": false
         },
@@ -424,8 +418,8 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 26,
-          "previousRank": 30,
+          "rank": 25,
+          "previousRank": 26,
           "isNew": false,
           "isReentry": false
         },
@@ -479,14 +473,14 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/137/88/545/13788545_20260707111659_500.jpg?3ef0f9e6af1ea09e3f919c7cb69065ed/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 12,
+          "rank": 13,
           "previousRank": 12,
           "isNew": false,
           "isReentry": false
         },
         "genie": {
-          "rank": 44,
-          "previousRank": 29,
+          "rank": 46,
+          "previousRank": 44,
           "isNew": null,
           "isReentry": false
         },
@@ -497,8 +491,8 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 63,
-          "previousRank": 37,
+          "rank": 38,
+          "previousRank": 63,
           "isNew": false,
           "isReentry": false
         },
@@ -552,25 +546,25 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg?da43be78cb2cc67e9ee423c739bc09b6/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 26,
-          "previousRank": 27,
+          "rank": 21,
+          "previousRank": 26,
           "isNew": false,
           "isReentry": false
         },
         "genie": {
-          "rank": 152,
-          "previousRank": 142,
+          "rank": 150,
+          "previousRank": 152,
           "isNew": null,
           "isReentry": false
         },
         "bugs": {
-          "rank": 100,
-          "previousRank": 75,
+          "rank": 81,
+          "previousRank": 100,
           "isNew": false,
           "isReentry": false
         },
         "flo": {
-          "rank": 97,
+          "rank": 98,
           "previousRank": 97,
           "isNew": false,
           "isReentry": false
@@ -625,8 +619,8 @@
           "isReentry": false
         },
         "genie": {
-          "rank": 45,
-          "previousRank": 33,
+          "rank": 47,
+          "previousRank": 45,
           "isNew": null,
           "isReentry": false
         },
@@ -637,14 +631,14 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 17,
-          "previousRank": 13,
+          "rank": 14,
+          "previousRank": 17,
           "isNew": false,
           "isReentry": false
         },
         "flo": {
           "rank": 25,
-          "previousRank": 24,
+          "previousRank": 25,
           "isNew": false,
           "isReentry": false
         },
@@ -680,20 +674,20 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/133/12/413/13312413_20260406143448_500.jpg?0d1b1aec895dbf60aa601748ddf64dd9/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 20,
+          "rank": 28,
           "previousRank": 20,
           "isNew": false,
           "isReentry": false
         },
         "genie": {
-          "rank": 195,
-          "previousRank": 178,
+          "rank": 164,
+          "previousRank": 195,
           "isNew": null,
           "isReentry": false
         },
         "bugs": {
-          "rank": 93,
-          "previousRank": 61,
+          "rank": 96,
+          "previousRank": 93,
           "isNew": false,
           "isReentry": false
         },
@@ -729,8 +723,8 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg?4d6b5106b27f2c41c45ed4957be82cee/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 29,
-          "previousRank": 37,
+          "rank": 22,
+          "previousRank": 29,
           "isNew": false,
           "isReentry": false
         },
@@ -760,8 +754,8 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg?4d6b5106b27f2c41c45ed4957be82cee/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 36,
-          "previousRank": 43,
+          "rank": 27,
+          "previousRank": 36,
           "isNew": false,
           "isReentry": false
         },
@@ -791,8 +785,8 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg?4d6b5106b27f2c41c45ed4957be82cee/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 43,
-          "previousRank": 47,
+          "rank": 33,
+          "previousRank": 43,
           "isNew": false,
           "isReentry": false
         },
