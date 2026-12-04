@@ -31520,7 +31520,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
         document.body.style.left = "";
         document.body.style.right = "";
         document.body.style.width = "";
-        window.scrollTo(0, _drawerScrollY);
+        window.scrollTo({ top: _drawerScrollY, left: 0, behavior: "instant" });
       }
       function toggleDrawer() {
         if (_elDrawer.classList.contains("open")) {
