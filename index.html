@@ -5187,7 +5187,9 @@ a.ab-row-label:hover {
   .sfp-inner {
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     max-height: 100vh;
+    max-height: 100dvh;
     border-radius: 0;
     aspect-ratio: auto;
   }
@@ -7787,6 +7789,29 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
 .reset-view-filters { justify-self: center; grid-column: 1 / -1; margin: 8px auto 24px; }
 :where(button, a, input, select, summary):focus-visible { outline: 2px solid var(--accent, #04a06e); outline-offset: 4px; }
 @media (max-width: 700px) { .series-actions button { min-width: 40px; min-height: 40px; } .bm-toolbar .search-bar-inner { flex-wrap: wrap; } }
+@media (max-width: 700px) {
+  @supports (-webkit-touch-callout: none) {
+    :is(#searchInput, #seriesSearchInput, #schedSearchInput, #shortsSearchInput) {
+      font-size: 16px;
+      flex: none;
+      width: calc(100% / var(--is));
+      height: calc(38px / var(--is));
+      padding-left: calc(var(--pl) / var(--is));
+      padding-right: calc(var(--pr) / var(--is));
+      border-radius: calc(12px / var(--is));
+      margin: 0 calc(100% - 100% / var(--is)) calc(38px - 38px / var(--is)) 0;
+      transform: scale(var(--is));
+      transform-origin: 0 0;
+    }
+    :is(#searchInput, #seriesSearchInput) { --is: 0.9; --pl: 38px; --pr: 52px; }
+    #schedSearchInput { --is: 0.8; --pl: 38px; --pr: 40px; }
+    #shortsSearchInput {
+      --is: 0.75; --pl: 8px; --pr: 40px;
+      width: calc((100% - 28px) / var(--is));
+      margin-right: calc((100% - 28px) - (100% - 28px) / var(--is));
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; } }
 </style>
   
@@ -31958,6 +31983,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
         pickSection(initTab, true, view);
       })();
       window.addEventListener("popstate", (e) => {
+        closeDrawer();
         const wasShortsPlayerOpen = _shortsPlayerHistoryPushed;
         const tab = (e.state && e.state.tab) || "about";
         if (wasShortsPlayerOpen && !(e.state && e.state.shortsPlayerOpen)) {
@@ -31996,7 +32022,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
                     _navBottomBar.classList.remove("nav-hidden");
                 }
               }
-              _lastScrollY = y;
+              _lastScrollY = locked ? _drawerScrollY : y;
               _scrollTicking = false;
             });
           },
