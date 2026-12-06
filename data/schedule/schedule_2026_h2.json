@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T03:58:47Z",
+  "updated": "2026-12-06T17:58:42Z",
   "events": [
     {
       "date": "2026-07-06",
@@ -5987,7 +5987,7 @@
       "id": "1150750",
       "date": "2026-12-01",
       "time": "19:00",
-      "title": "안원잘부",
+      "title": "안녕하세요원이입니다잘부탁드립니다",
       "detail": "",
       "type": "broadcast",
       "source": "blip",
@@ -6209,6 +6209,21 @@
       "endTimeHidden": false
     },
     {
+      "id": "1153460",
+      "date": "2026-12-05",
+      "time": "",
+      "title": "2026 AAA <Iconic Artist> 수상 🏆",
+      "detail": "",
+      "type": "event",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/2eb55b54",
+      "location": "",
+      "allDay": true,
+      "start": "2026-12-05T00:00:00+09:00",
+      "end": "2026-12-05T00:00:00+09:00",
+      "endTimeHidden": true
+    },
+    {
       "id": "1150628",
       "date": "2026-12-05",
       "time": "",
@@ -6293,6 +6308,21 @@
       "endTimeHidden": true
     },
     {
+      "id": "1153363",
+      "date": "2026-12-06",
+      "time": "",
+      "title": "2026 AAA <Best Artist> 수상 🏆",
+      "detail": "",
+      "type": "event",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/b89b560b",
+      "location": "",
+      "allDay": true,
+      "start": "2026-12-06T00:00:00+09:00",
+      "end": "2026-12-06T00:00:00+09:00",
+      "endTimeHidden": true
+    },
+    {
       "id": "1150628",
       "date": "2026-12-06",
       "time": "",
@@ -6336,6 +6366,36 @@
       "start": "2026-11-03T00:00:00+09:00",
       "end": "2026-12-31T00:00:00+09:00",
       "endTimeHidden": false
+    },
+    {
+      "id": "1153421",
+      "date": "2026-12-06",
+      "time": "16:00",
+      "title": "AAA 2026 in Kaohsiung RED CARPET",
+      "detail": "Kaohsiung National Stadium",
+      "type": "event",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/b1437b96",
+      "location": "Kaohsiung National Stadium",
+      "allDay": false,
+      "start": "2026-12-06T16:00:00+09:00",
+      "end": "2026-12-06T16:00:00+09:00",
+      "endTimeHidden": true
+    },
+    {
+      "id": "1153393",
+      "date": "2026-12-06",
+      "time": "17:00",
+      "title": "안녕하세요원이입니다잘부탁드립니다",
+      "detail": "",
+      "type": "broadcast",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/17c54507",
+      "location": "",
+      "allDay": false,
+      "start": "2026-12-06T17:00:00+09:00",
+      "end": "2026-12-06T17:00:00+09:00",
+      "endTimeHidden": true
     },
     {
       "id": "1152822",
@@ -6441,6 +6501,21 @@
       "start": "2026-11-03T00:00:00+09:00",
       "end": "2026-12-31T00:00:00+09:00",
       "endTimeHidden": false
+    },
+    {
+      "id": "1153461",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "title": "WITHMUU <PULSE> 개인 영상통화 팬사인회 이벤트",
+      "detail": "",
+      "type": "fansign",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/421a52cb",
+      "location": "",
+      "allDay": false,
+      "start": "2026-12-08T20:00:00+09:00",
+      "end": "2026-12-08T20:00:00+09:00",
+      "endTimeHidden": true
     },
     {
       "id": "6ae5f5805e04b81dc54f1f02",
@@ -7068,6 +7143,21 @@
       "start": "2026-11-03T00:00:00+09:00",
       "end": "2026-12-31T00:00:00+09:00",
       "endTimeHidden": false
+    },
+    {
+      "id": "1153462",
+      "date": "2026-12-19",
+      "time": "14:00",
+      "title": "MY STAR GOODS <PULSE> 대면/개인 영상통화 팬사인회 이벤트",
+      "detail": "",
+      "type": "fansign",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/e014c078",
+      "location": "",
+      "allDay": false,
+      "start": "2026-12-19T14:00:00+09:00",
+      "end": "2026-12-19T14:00:00+09:00",
+      "endTimeHidden": true
     },
     {
       "id": "6b135b5d9daac861d1f1e6f9",
