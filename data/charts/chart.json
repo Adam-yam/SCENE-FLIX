@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T14:00:52.993357+09:00",
+  "updatedAt": "2026-12-09T15:00:57.932669+09:00",
   "platforms": [
     "melon",
     "genie",
@@ -18,11 +18,11 @@
       "source": "https://m2.melon.com/m6/chart/ent/songChartList.json",
       "chartLabel": "TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-09T14:00:00+09:00",
+      "sourceUpdatedAt": "2026-12-09T15:00:00+09:00",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-09T14:00:52.993357+09:00",
-      "lastAttemptAt": "2026-12-09T14:00:52.993357+09:00",
+      "lastSuccessAt": "2026-12-09T15:00:57.932669+09:00",
+      "lastAttemptAt": "2026-12-09T15:00:57.932669+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -36,11 +36,11 @@
       "source": "https://app.genie.co.kr/chart/j_RealTimeRankSongList.json?pg=1&pgsize=100",
       "chartLabel": "실시간 TOP200",
       "sourceKind": "first_party",
-      "sourcePeriod": "14:00",
+      "sourcePeriod": "15:00",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-09T14:00:52.993357+09:00",
-      "lastAttemptAt": "2026-12-09T14:00:52.993357+09:00",
+      "lastSuccessAt": "2026-12-09T15:00:57.932669+09:00",
+      "lastAttemptAt": "2026-12-09T15:00:57.932669+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -58,8 +58,8 @@
       "sourcePeriod": "12월 9일 오전 7시 업데이트",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-09T14:00:52.993357+09:00",
-      "lastAttemptAt": "2026-12-09T14:00:52.993357+09:00",
+      "lastSuccessAt": "2026-12-09T15:00:57.932669+09:00",
+      "lastAttemptAt": "2026-12-09T15:00:57.932669+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -73,11 +73,11 @@
       "source": "https://m.bugs.co.kr/api/getChartTrack",
       "chartLabel": "실시간 TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-09T14:00:00+09:00",
+      "sourceUpdatedAt": "2026-12-09T15:00:00+09:00",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-09T14:00:52.993357+09:00",
-      "lastAttemptAt": "2026-12-09T14:00:52.993357+09:00",
+      "lastSuccessAt": "2026-12-09T15:00:57.932669+09:00",
+      "lastAttemptAt": "2026-12-09T15:00:57.932669+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -91,11 +91,11 @@
       "source": "https://api.music-flo.com/display/v1/browser/chart/1/list?mixYn=N",
       "chartLabel": "24시간 집계 TOP100",
       "sourceKind": "first_party",
-      "sourcePeriod": "24시간 집계 (13시 기준)",
+      "sourcePeriod": "24시간 집계 (14시 기준)",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-09T14:00:52.993357+09:00",
-      "lastAttemptAt": "2026-12-09T14:00:52.993357+09:00",
+      "lastSuccessAt": "2026-12-09T15:00:57.932669+09:00",
+      "lastAttemptAt": "2026-12-09T15:00:57.932669+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -115,7 +115,7 @@
       "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-11-19T20:00:51.945899+09:00",
-      "lastAttemptAt": "2026-12-09T14:00:52.993357+09:00",
+      "lastAttemptAt": "2026-12-09T15:00:57.932669+09:00",
       "reason": "fetch_failed",
       "attempts": [
         {
@@ -145,8 +145,8 @@
       "verification": "not_compared_with_official",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-09T14:00:52.993357+09:00",
-      "lastAttemptAt": "2026-12-09T14:00:52.993357+09:00",
+      "lastSuccessAt": "2026-12-09T15:00:57.932669+09:00",
+      "lastAttemptAt": "2026-12-09T15:00:57.932669+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -160,25 +160,19 @@
       "source": "https://rss.applemarketingtools.com/api/v2/kr/music/most-played/100/songs.json",
       "chartLabel": "한국 인기곡 TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-09T04:01:13+00:00",
-      "sourceRevision": "ad239e160467d9a41eb878bb3c200560714ee3beec6c6e26c6251bfc29ff57e5",
+      "sourceUpdatedAt": "2026-12-09T06:01:05+00:00",
+      "sourceRevision": "95bbb0aceb947c25751a98ec8d8f1129f3c520f9c0a861169f5cd95877385ec0",
       "previousRankBasis": "previous_distinct_successful_snapshot",
-      "status": "stale",
+      "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-09T13:01:05.165759+09:00",
-      "lastAttemptAt": "2026-12-09T14:00:52.993357+09:00",
-      "reason": "fetch_failed",
+      "lastSuccessAt": "2026-12-09T15:00:57.932669+09:00",
+      "lastAttemptAt": "2026-12-09T15:00:57.932669+09:00",
+      "reason": null,
       "method": "primary",
       "attempts": [
         {
           "method": "primary",
-          "ok": false,
-          "error": "RetryError: HTTPSConnectionPool(host='rss.marketingtools.apple.com', port=443): Max retries exceeded with url: /api/v2/kr/music/most-played/100/songs.json (Caused by ResponseError('too many 502 error "
-        },
-        {
-          "method": "fallback1",
-          "ok": false,
-          "error": "ValueError: Chart response has no valid track list"
+          "ok": true
         }
       ]
     },
@@ -191,8 +185,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-09T14:00:52.993357+09:00",
-      "lastAttemptAt": "2026-12-09T14:00:52.993357+09:00",
+      "lastSuccessAt": "2026-12-09T15:00:57.932669+09:00",
+      "lastAttemptAt": "2026-12-09T15:00:57.932669+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -211,8 +205,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-09T14:00:52.993357+09:00",
-      "lastAttemptAt": "2026-12-09T14:00:52.993357+09:00",
+      "lastSuccessAt": "2026-12-09T15:00:57.932669+09:00",
+      "lastAttemptAt": "2026-12-09T15:00:57.932669+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -231,8 +225,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-09T14:00:52.993357+09:00",
-      "lastAttemptAt": "2026-12-09T14:00:52.993357+09:00",
+      "lastSuccessAt": "2026-12-09T15:00:57.932669+09:00",
+      "lastAttemptAt": "2026-12-09T15:00:57.932669+09:00",
       "reason": null,
       "method": "fallback2",
       "attempts": [
@@ -260,7 +254,7 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg?4d6b5106b27f2c41c45ed4957be82cee/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 4,
+          "rank": 5,
           "previousRank": 4,
           "isNew": false,
           "isReentry": false
@@ -279,7 +273,7 @@
         },
         "bugs": {
           "rank": 5,
-          "previousRank": 10,
+          "previousRank": 5,
           "isNew": false,
           "isReentry": false
         },
@@ -351,8 +345,8 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 10,
-          "previousRank": 18,
+          "rank": 15,
+          "previousRank": 10,
           "isNew": false,
           "isReentry": false
         },
@@ -375,7 +369,7 @@
           "isReentry": false
         },
         "apple_music": {
-          "rank": 12,
+          "rank": 13,
           "previousRank": 12,
           "isNew": false,
           "isReentry": false
@@ -412,8 +406,8 @@
           "isReentry": false
         },
         "genie": {
-          "rank": 25,
-          "previousRank": 22,
+          "rank": 21,
+          "previousRank": 25,
           "isNew": null,
           "isReentry": false
         },
@@ -424,14 +418,14 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 23,
-          "previousRank": 24,
+          "rank": 34,
+          "previousRank": 23,
           "isNew": false,
           "isReentry": false
         },
         "flo": {
           "rank": 43,
-          "previousRank": 42,
+          "previousRank": 43,
           "isNew": false,
           "isReentry": false
         },
@@ -448,8 +442,8 @@
           "isReentry": false
         },
         "apple_music": {
-          "rank": 39,
-          "previousRank": 38,
+          "rank": 38,
+          "previousRank": 39,
           "isNew": false,
           "isReentry": false
         },
@@ -479,14 +473,14 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/137/88/545/13788545_20260707111659_500.jpg?3ef0f9e6af1ea09e3f919c7cb69065ed/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 14,
-          "previousRank": 13,
+          "rank": 12,
+          "previousRank": 14,
           "isNew": false,
           "isReentry": false
         },
         "genie": {
-          "rank": 32,
-          "previousRank": 29,
+          "rank": 25,
+          "previousRank": 32,
           "isNew": null,
           "isReentry": false
         },
@@ -497,14 +491,14 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 46,
-          "previousRank": 60,
+          "rank": 60,
+          "previousRank": 46,
           "isNew": false,
           "isReentry": false
         },
         "flo": {
           "rank": 56,
-          "previousRank": 55,
+          "previousRank": 56,
           "isNew": false,
           "isReentry": false
         },
@@ -521,8 +515,8 @@
           "isReentry": false
         },
         "apple_music": {
-          "rank": 95,
-          "previousRank": 94,
+          "rank": 94,
+          "previousRank": 95,
           "isNew": false,
           "isReentry": false
         },
@@ -558,8 +552,8 @@
           "isReentry": false
         },
         "genie": {
-          "rank": 34,
-          "previousRank": 38,
+          "rank": 37,
+          "previousRank": 34,
           "isNew": null,
           "isReentry": false
         },
@@ -570,8 +564,8 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 18,
-          "previousRank": 22,
+          "rank": 22,
+          "previousRank": 18,
           "isNew": false,
           "isReentry": false
         },
@@ -613,20 +607,20 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg?da43be78cb2cc67e9ee423c739bc09b6/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 46,
-          "previousRank": 47,
+          "rank": 45,
+          "previousRank": 46,
           "isNew": false,
           "isReentry": false
         },
         "genie": {
-          "rank": 163,
-          "previousRank": 168,
+          "rank": 173,
+          "previousRank": 163,
           "isNew": null,
           "isReentry": false
         },
         "bugs": {
-          "rank": 75,
-          "previousRank": 92,
+          "rank": 65,
+          "previousRank": 75,
           "isNew": false,
           "isReentry": false
         },
@@ -669,6 +663,37 @@
       }
     },
     {
+      "songName": "Finest Thing",
+      "artistName": "RESCENE (리센느)",
+      "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg?4d6b5106b27f2c41c45ed4957be82cee/melon/resize/144/optimize/90",
+      "ranks": {
+        "melon": {
+          "rank": 61,
+          "previousRank": 52,
+          "isNew": false,
+          "isReentry": false
+        },
+        "youtube_music": {
+          "rank": 23,
+          "previousRank": 65,
+          "isNew": false,
+          "isReentry": false
+        },
+        "spotify": {
+          "rank": 198,
+          "previousRank": null,
+          "isNew": false,
+          "isReentry": true
+        },
+        "melon_daily": {
+          "rank": 84,
+          "previousRank": 80,
+          "isNew": false,
+          "isReentry": false
+        }
+      }
+    },
+    {
       "songName": "Runaway",
       "artistName": "RESCENE (리센느)",
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/133/12/413/13312413_20260406143448_500.jpg?0d1b1aec895dbf60aa601748ddf64dd9/melon/resize/144/optimize/90",
@@ -679,15 +704,9 @@
           "isNew": false,
           "isReentry": false
         },
-        "genie": {
-          "rank": 189,
-          "previousRank": 211,
-          "isNew": null,
-          "isReentry": false
-        },
         "bugs": {
-          "rank": 51,
-          "previousRank": 83,
+          "rank": 79,
+          "previousRank": 51,
           "isNew": false,
           "isReentry": false
         },
@@ -711,37 +730,6 @@
         },
         "bugs_daily": {
           "rank": 71,
-          "previousRank": 80,
-          "isNew": false,
-          "isReentry": false
-        }
-      }
-    },
-    {
-      "songName": "Finest Thing",
-      "artistName": "RESCENE (리센느)",
-      "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg?4d6b5106b27f2c41c45ed4957be82cee/melon/resize/144/optimize/90",
-      "ranks": {
-        "melon": {
-          "rank": 52,
-          "previousRank": 50,
-          "isNew": false,
-          "isReentry": false
-        },
-        "youtube_music": {
-          "rank": 23,
-          "previousRank": 65,
-          "isNew": false,
-          "isReentry": false
-        },
-        "spotify": {
-          "rank": 198,
-          "previousRank": null,
-          "isNew": false,
-          "isReentry": true
-        },
-        "melon_daily": {
-          "rank": 84,
           "previousRank": 80,
           "isNew": false,
           "isReentry": false
@@ -773,8 +761,8 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg?4d6b5106b27f2c41c45ed4957be82cee/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 55,
-          "previousRank": 57,
+          "rank": 75,
+          "previousRank": 55,
           "isNew": false,
           "isReentry": false
         },
@@ -798,8 +786,8 @@
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/150/82/293/15082293_20261026170443_500.jpg?4d6b5106b27f2c41c45ed4957be82cee/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 72,
-          "previousRank": 67,
+          "rank": 74,
+          "previousRank": 72,
           "isNew": false,
           "isReentry": false
         },
