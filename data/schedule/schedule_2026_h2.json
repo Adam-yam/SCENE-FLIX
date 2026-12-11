@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T17:58:43Z",
+  "updated": "2026-12-11T09:58:42Z",
   "events": [
     {
       "date": "2026-07-06",
@@ -6731,6 +6731,21 @@
       "endTimeHidden": false
     },
     {
+      "id": "1155708",
+      "date": "2026-12-11",
+      "time": "17:00",
+      "title": "대기실꾸미기",
+      "detail": "",
+      "type": "broadcast",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/9c53b9ed",
+      "location": "",
+      "allDay": false,
+      "start": "2026-12-11T17:00:00+09:00",
+      "end": "2026-12-11T17:58:44+09:00",
+      "endTimeHidden": true
+    },
+    {
       "id": "1147604",
       "date": "2026-12-11",
       "time": "20:00",
@@ -6806,6 +6821,15 @@
       "endTimeHidden": true
     },
     {
+      "id": "6b1bc40ecec03038848ccd90",
+      "date": "2026-12-12",
+      "time": "18:30",
+      "title": "MBC <놀면 뭐하니? '95 서울가요제>",
+      "detail": "",
+      "type": "broadcast",
+      "source": "mnetplus"
+    },
+    {
       "id": "1123982",
       "date": "2026-12-13",
       "time": "",
@@ -6869,7 +6893,7 @@
       "id": "6adc139b5aa3932ecf5898af",
       "date": "2026-12-13",
       "time": "",
-      "title": "2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
+      "title": "2026 뮤직뱅크 글로벌 페스티벌 in JAPAN",
       "detail": "",
       "type": "broadcast",
       "source": "mnetplus"
@@ -7427,9 +7451,9 @@
       "id": "6af50e7574c3d63faa38c626",
       "date": "2026-12-24",
       "time": "",
-      "title": "2026 SBS 가요대전",
+      "title": "2026 SBS 가요대전 30th",
       "detail": "",
-      "type": "concert",
+      "type": "broadcast",
       "source": "mnetplus"
     },
     {
@@ -7641,6 +7665,15 @@
       "start": "2026-12-29T00:00:00+09:00",
       "end": "2026-12-30T00:00:00+09:00",
       "endTimeHidden": true
+    },
+    {
+      "id": "6b1bc554cec03038848ccd91",
+      "date": "2026-12-29",
+      "time": "20:50",
+      "title": "2026 MBC 방송연예대상",
+      "detail": "",
+      "type": "broadcast",
+      "source": "mnetplus"
     },
     {
       "id": "1139134",
