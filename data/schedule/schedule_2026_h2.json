@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T13:58:39Z",
+  "updated": "2026-12-12T15:58:42Z",
   "events": [
     {
       "date": "2026-07-06",
@@ -6942,6 +6942,21 @@
       "start": "2026-11-03T00:00:00+09:00",
       "end": "2026-12-31T00:00:00+09:00",
       "endTimeHidden": false
+    },
+    {
+      "id": "1156202",
+      "date": "2026-12-14",
+      "time": "18:00",
+      "title": "MY FIRST MAMA",
+      "detail": "",
+      "type": "broadcast",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/0cc6894c",
+      "location": "",
+      "allDay": false,
+      "start": "2026-12-14T18:00:00+09:00",
+      "end": "2026-12-14T18:00:00+09:00",
+      "endTimeHidden": true
     },
     {
       "id": "1150628",
