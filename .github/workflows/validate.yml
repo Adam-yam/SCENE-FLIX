@@ -25,3 +25,4 @@ jobs:
       - run: node tests/schedule.test.cjs
       - run: node tests/search.test.cjs
       - run: node tests/quality.test.cjs
+      - run: node tests/media.test.cjs
