@@ -72,6 +72,7 @@
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="image/icon-192.png" />
 
+    <link rel="preconnect" href="https://i.ytimg.com" />
     <link rel="preconnect" href="https://img.youtube.com" crossorigin />
     <link
       rel="preconnect"
@@ -27172,16 +27173,16 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
         }, { passive: true });
       }
       function _videoThumbAttributes(vid) {
-        const base = "https://img.youtube.com/vi/" + encodeURIComponent(vid) + "/";
+        const base = "https://i.ytimg.com/vi_webp/" + encodeURIComponent(vid) + "/";
         const saveData = _saveData();
         const sizes = "auto, (max-width: 700px) calc((100vw - 44px) / 2), (min-width: 1824px) 286px, calc((100vw - 394px) / 5)";
         const desktop = window.matchMedia("(min-width: 701px)").matches;
         const candidates = desktop
-          ? base + 'hqdefault.jpg 480w, ' + base + 'sddefault.jpg 640w, ' + base + 'maxresdefault.jpg 1280w'
-          : base + 'mqdefault.jpg 320w, ' + base + 'hqdefault.jpg 480w, ' + base + 'sddefault.jpg 640w';
+          ? base + 'hqdefault.webp 480w, ' + base + 'sddefault.webp 640w, ' + base + 'maxresdefault.webp 1280w'
+          : base + 'mqdefault.webp 320w, ' + base + 'hqdefault.webp 480w, ' + base + 'sddefault.webp 640w';
         const responsive = saveData ? "" : ' srcset="' + candidates + '" sizes="' + sizes + '"';
         const initial = desktop && !saveData ? "hqdefault" : "mqdefault";
-        return 'src="' + base + initial + '.jpg"' + responsive + ' alt="" width="320" height="180" loading="lazy" decoding="async" data-image="video"';
+        return 'src="' + base + initial + '.webp"' + responsive + ' alt="" width="320" height="180" loading="lazy" decoding="async" data-image="video"';
       }
       const THUMBNAIL_QUALITIES = ["maxresdefault", "sddefault", "hqdefault", "mqdefault"];
       const THUMBNAIL_PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><rect width="320" height="180" fill="#252830"/><path d="m150 72 28 18-28 18z" fill="#9298a3"/></svg>');
@@ -27212,7 +27213,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
         const current = img.currentSrc || img.src;
         const version = (_thumbLoadVersions.get(img) || 0) + 1;
         _thumbLoadVersions.set(img, version);
-        if (!/^https:\/\/img\.youtube\.com\/vi\/[^/]+\/(mqdefault|hqdefault|sddefault|maxresdefault)\.jpg$/.test(current)) return;
+        if (!/^https:\/\/(?:img\.youtube\.com\/vi|i\.ytimg\.com\/vi_webp)\/[^/]+\/(mqdefault|hqdefault|sddefault|maxresdefault)\.(?:jpg|webp)$/.test(current)) return;
         const valid = img.hasAttribute("srcset") ? await _checkThumbSource(current) : img.naturalWidth > 120;
         if (_thumbLoadVersions.get(img) !== version || (img.currentSrc || img.src) !== current) return;
         if (valid === false) { _thumbnailFallback(img); return; }
@@ -27221,6 +27222,14 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
       function _thumbnailFallback(img) {
         _thumbLoadVersions.set(img, (_thumbLoadVersions.get(img) || 0) + 1);
         const current = img.currentSrc || img.src;
+        const webp = current.match(/^https:\/\/i\.ytimg\.com\/vi_webp\/([^/]+)\/(mqdefault|hqdefault|sddefault|maxresdefault)\.webp$/);
+        if (webp) {
+          img.removeAttribute("srcset");
+          img.removeAttribute("sizes");
+          img.style.visibility = "";
+          img.src = "https://img.youtube.com/vi/" + webp[1] + "/" + webp[2] + ".jpg";
+          return;
+        }
         const match = current.match(/^(https:\/\/img\.youtube\.com\/vi\/[^/]+\/)(mqdefault|hqdefault|sddefault|maxresdefault)\.jpg$/);
         if (match && img.dataset.thumbBase !== match[1]) {
           img.dataset.thumbBase = match[1];
@@ -28580,10 +28589,10 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
       }
       const _SERIES_ARROW = '<span class="series-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>';
       function _seriesThumb(vid) {
-        const base = "https://img.youtube.com/vi/" + encodeURIComponent(vid) + "/";
+        const base = "https://i.ytimg.com/vi_webp/" + encodeURIComponent(vid) + "/";
         const saveData = _saveData();
-        const responsive = saveData ? "" : ' srcset="' + base + 'hqdefault.jpg 480w, ' + base + 'sddefault.jpg 640w, ' + base + 'maxresdefault.jpg 1280w" sizes="auto, (max-width:700px) calc((100vw - 42px) / 2), (min-width:1824px) 365px, calc((100vw - 340px) / 4)"';
-        return '<img src="' + base + 'hqdefault.jpg"' + responsive + ' alt="" width="480" height="270" loading="lazy" decoding="async" data-image="video">';
+        const responsive = saveData ? "" : ' srcset="' + base + 'hqdefault.webp 480w, ' + base + 'sddefault.webp 640w, ' + base + 'maxresdefault.webp 1280w" sizes="auto, (max-width:700px) calc((100vw - 42px) / 2), (min-width:1824px) 365px, calc((100vw - 340px) / 4)"';
+        return '<img src="' + base + 'hqdefault.webp"' + responsive + ' alt="" width="480" height="270" loading="lazy" decoding="async" data-image="video">';
       }
       function buildSeriesGrid() {
         const el = document.getElementById("seriesGridHost");
