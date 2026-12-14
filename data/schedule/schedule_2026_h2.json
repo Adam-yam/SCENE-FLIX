@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T09:58:37Z",
+  "updated": "2026-12-14T11:58:41Z",
   "events": [
     {
       "date": "2026-07-06",
@@ -7004,6 +7004,21 @@
       "endTimeHidden": true
     },
     {
+      "id": "1156710",
+      "date": "2026-12-14",
+      "time": "19:00",
+      "title": "똑바로 말해 어디야 🤨",
+      "detail": "",
+      "type": "broadcast",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/6b39fa24",
+      "location": "",
+      "allDay": false,
+      "start": "2026-12-14T19:00:00+09:00",
+      "end": "2026-12-14T19:05:00+09:00",
+      "endTimeHidden": true
+    },
+    {
       "id": "1150628",
       "date": "2026-12-15",
       "time": "",
@@ -7823,6 +7838,21 @@
       "allDay": false,
       "start": "2026-12-31T19:00:00+09:00",
       "end": "2026-12-31T19:00:00+09:00",
+      "endTimeHidden": true
+    },
+    {
+      "id": "1156602",
+      "date": "2026-12-31",
+      "time": "20:50",
+      "title": "2026 MBC 가요대제전:샤라웃",
+      "detail": "",
+      "type": "broadcast",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/84626afb",
+      "location": "",
+      "allDay": false,
+      "start": "2026-12-31T20:50:00+09:00",
+      "end": "2026-12-31T20:50:00+09:00",
       "endTimeHidden": true
     }
   ]
