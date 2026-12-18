@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T03:01:16.542217+09:00",
+  "updatedAt": "2026-12-19T04:00:56.141594+09:00",
   "platforms": [
     "melon",
     "genie",
@@ -18,23 +18,17 @@
       "source": "https://m2.melon.com/m6/chart/ent/songChartList.json",
       "chartLabel": "TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-19T02:00:00+09:00",
-      "status": "stale",
+      "sourceUpdatedAt": "2026-12-19T04:00:00+09:00",
+      "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-19T02:01:10.405722+09:00",
-      "lastAttemptAt": "2026-12-19T03:01:16.542217+09:00",
-      "reason": "fetch_failed",
+      "lastSuccessAt": "2026-12-19T04:00:56.141594+09:00",
+      "lastAttemptAt": "2026-12-19T04:00:56.141594+09:00",
+      "reason": null,
       "method": "primary",
       "attempts": [
         {
           "method": "primary",
-          "ok": false,
-          "error": "ConnectTimeout: HTTPSConnectionPool(host='m2.melon.com', port=443): Max retries exceeded with url: /m6/chart/ent/songChartList.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='m2.melon.com',"
-        },
-        {
-          "method": "fallback1",
-          "ok": false,
-          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.melon.com', port=443): Max retries exceeded with url: /chart/index.htm (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.melon.com', port=443) at "
+          "ok": true
         }
       ]
     },
@@ -42,11 +36,11 @@
       "source": "https://app.genie.co.kr/chart/j_RealTimeRankSongList.json?pg=1&pgsize=100",
       "chartLabel": "실시간 TOP200",
       "sourceKind": "first_party",
-      "sourcePeriod": "03:00",
+      "sourcePeriod": "04:00",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-19T03:01:16.542217+09:00",
-      "lastAttemptAt": "2026-12-19T03:01:16.542217+09:00",
+      "lastSuccessAt": "2026-12-19T04:00:56.141594+09:00",
+      "lastAttemptAt": "2026-12-19T04:00:56.141594+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -64,8 +58,8 @@
       "sourcePeriod": "12월 18일 오전 7시 업데이트",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-19T03:01:16.542217+09:00",
-      "lastAttemptAt": "2026-12-19T03:01:16.542217+09:00",
+      "lastSuccessAt": "2026-12-19T04:00:56.141594+09:00",
+      "lastAttemptAt": "2026-12-19T04:00:56.141594+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -82,8 +76,8 @@
       "sourceUpdatedAt": "2026-12-19T01:00:00+09:00",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-19T03:01:16.542217+09:00",
-      "lastAttemptAt": "2026-12-19T03:01:16.542217+09:00",
+      "lastSuccessAt": "2026-12-19T04:00:56.141594+09:00",
+      "lastAttemptAt": "2026-12-19T04:00:56.141594+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -100,8 +94,8 @@
       "sourcePeriod": "24시간 집계 (03시 기준)",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-19T03:01:16.542217+09:00",
-      "lastAttemptAt": "2026-12-19T03:01:16.542217+09:00",
+      "lastSuccessAt": "2026-12-19T04:00:56.141594+09:00",
+      "lastAttemptAt": "2026-12-19T04:00:56.141594+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -121,7 +115,7 @@
       "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-11-19T20:00:51.945899+09:00",
-      "lastAttemptAt": "2026-12-19T03:01:16.542217+09:00",
+      "lastAttemptAt": "2026-12-19T04:00:56.141594+09:00",
       "reason": "fetch_failed",
       "attempts": [
         {
@@ -151,8 +145,8 @@
       "verification": "not_compared_with_official",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-19T03:01:16.542217+09:00",
-      "lastAttemptAt": "2026-12-19T03:01:16.542217+09:00",
+      "lastSuccessAt": "2026-12-19T04:00:56.141594+09:00",
+      "lastAttemptAt": "2026-12-19T04:00:56.141594+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -166,13 +160,13 @@
       "source": "https://rss.applemarketingtools.com/api/v2/kr/music/most-played/100/songs.json",
       "chartLabel": "한국 인기곡 TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-18T18:02:40+00:00",
+      "sourceUpdatedAt": "2026-12-18T19:01:02+00:00",
       "sourceRevision": "16ee6d064d9d912f9f061900164e427bb478af2ae7cdef95f010025d532da2e4",
       "previousRankBasis": "previous_distinct_successful_snapshot",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-19T03:01:16.542217+09:00",
-      "lastAttemptAt": "2026-12-19T03:01:16.542217+09:00",
+      "lastSuccessAt": "2026-12-19T04:00:56.141594+09:00",
+      "lastAttemptAt": "2026-12-19T04:00:56.141594+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -189,17 +183,16 @@
       "sourceUpdatedAt": "2026-12-17T00:00:00+09:00",
       "sourcePeriod": "2026.12.17",
       "sourceDatePrecision": "date",
-      "status": "stale",
+      "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-19T02:01:10.405722+09:00",
-      "lastAttemptAt": "2026-12-19T03:01:16.542217+09:00",
-      "reason": "fetch_failed",
+      "lastSuccessAt": "2026-12-19T04:00:56.141594+09:00",
+      "lastAttemptAt": "2026-12-19T04:00:56.141594+09:00",
+      "reason": null,
       "method": "primary",
       "attempts": [
         {
           "method": "primary",
-          "ok": false,
-          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.melon.com', port=443): Max retries exceeded with url: /chart/day/index.htm (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.melon.com', port=443)"
+          "ok": true
         }
       ]
     },
@@ -212,8 +205,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-19T03:01:16.542217+09:00",
-      "lastAttemptAt": "2026-12-19T03:01:16.542217+09:00",
+      "lastSuccessAt": "2026-12-19T04:00:56.141594+09:00",
+      "lastAttemptAt": "2026-12-19T04:00:56.141594+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -232,8 +225,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-19T03:01:16.542217+09:00",
-      "lastAttemptAt": "2026-12-19T03:01:16.542217+09:00",
+      "lastSuccessAt": "2026-12-19T04:00:56.141594+09:00",
+      "lastAttemptAt": "2026-12-19T04:00:56.141594+09:00",
       "reason": null,
       "method": "fallback2",
       "attempts": [
