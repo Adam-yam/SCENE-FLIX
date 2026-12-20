@@ -35,6 +35,14 @@ SESSION.mount("https://", HTTPAdapter(max_retries=Retry(
     total=2, backoff_factor=0.5, status_forcelist=(429, 500, 502, 503, 504),
     allowed_methods=frozenset(("GET", "POST")), respect_retry_after_header=False,
 )))
+YOUTUBE_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept": "*/*",
+    "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Content-Type": "application/json",
+    "Origin": "https://charts.youtube.com",
+    "Referer": "https://charts.youtube.com/charts/TopSongs/kr/weekly",
+}
 APPLE_MUSIC_URL = "https://rss.applemarketingtools.com/api/v2/kr/music/most-played/100/songs.json"
 APPLE_SOURCE_UPDATED = None
 SOURCE_META = {}
@@ -447,7 +455,7 @@ def fetch_youtube_music(client_version="0.2", gl="US", hl="en", flags=True):
                 "request": {"internalExperimentFlags": []}},
             "query": query}
     response = SESSION.post(url, params={"alt": "json"},
-                            json=body, headers=COMMON_HEADERS, timeout=20)
+                            json=body, headers=YOUTUBE_HEADERS, timeout=20)
     response.raise_for_status()
     sections = response.json().get("contents", {}).get("sectionListRenderer", {}).get("contents", [])
     content = next((s["musicAnalyticsSectionRenderer"]["content"] for s in sections if
