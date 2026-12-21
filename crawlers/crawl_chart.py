@@ -493,6 +493,57 @@ def fetch_youtube_music(client_version="0.2", gl="US", hl="en", flags=True):
     return results
 
 
+YOUTUBE_CHART_PLAYLIST = "PL4fGSI1pDJn6jXS_Tv_N9B8Z0HTRVJE0m"
+YOUTUBE_QUOTED_TITLE = re.compile(r"(?:^|\s)[\u2018'\u201c\"]([^\u2019'\u201d\"]+)[\u2019'\u201d\"](?:\s|$)")
+YOUTUBE_TITLE_NOISE = re.compile(r"\s*[\(\[]\s*(?:official|m/v|mv|music video|audio|lyric|performance)[^\)\]]*[\)\]]|\s+(?:official\s+)?(?:m/v|mv)$", re.I)
+
+
+def youtube_song_title(title):
+    text = (title or "").strip()
+    quoted = YOUTUBE_QUOTED_TITLE.search(text)
+    if quoted:
+        text = quoted.group(1)
+    elif " - " in text:
+        text = text.split(" - ", 1)[1]
+    return YOUTUBE_TITLE_NOISE.sub("", text).strip() or (title or "").strip()
+
+
+def fetch_youtube_music_playlist():
+    key = os.environ.get("YOUTUBE_API_KEY", "")
+    if not key:
+        raise ValueError("YOUTUBE_API_KEY is not set")
+    url = "https://www.googleapis.com/youtube/v3/playlistItems"
+    items, token = [], None
+    for _ in range(3):
+        params = {"part": "snippet", "playlistId": YOUTUBE_CHART_PLAYLIST, "maxResults": 50, "key": key}
+        if token:
+            params["pageToken"] = token
+        response = SESSION.get(url, params=params, headers=COMMON_HEADERS, timeout=15)
+        response.raise_for_status()
+        data = response.json()
+        items.extend(require_items(data.get("items")))
+        token = data.get("nextPageToken")
+        if not token:
+            break
+    snippets = [x.get("snippet") or {} for x in items]
+    validate_chart(items, 100, [signed_integer(s.get("position")) + 1 if signed_integer(s.get("position")) is not None else None for s in snippets],
+                   [(s.get("resourceId") or {}).get("videoId") for s in snippets])
+    moment = max(parse_source_date(s["publishedAt"].replace("Z", "+00:00")) for s in snippets if s.get("publishedAt"))
+    set_source("youtube_music", f"https://www.youtube.com/playlist?list={YOUTUBE_CHART_PLAYLIST}", "한국 주간 인기곡 TOP100", moment=moment)
+    results = []
+    for snippet in snippets:
+        owner = re.sub(r"\s*-\s*Topic$", "", snippet.get("videoOwnerChannelTitle") or "").strip()
+        title = snippet.get("title") or ""
+        if not (is_rescene(owner) or is_rescene(title)):
+            continue
+        rank = signed_integer(snippet.get("position")) + 1
+        song = youtube_song_title(title)
+        print(f"[youtube_music] playlist rank {rank}: {title!r} / {owner!r} -> {song!r}")
+        results.append({"songName": song, "artistName": owner if is_rescene(owner) else "RESCENE", "albumImageUrl": "",
+                        "rank": rank, "previousRank": None, "isNew": None, "isReentry": False})
+    return results
+
+
 def parse_previous_rank(rank, change):
     change = (change or "").strip()
     if change == "=":
@@ -751,6 +802,7 @@ FALLBACK_FETCHERS = {
     "bugs": [fetch_bugs_web],
     "flo": [lambda: fetch_flo({"User-Agent": COMMON_HEADERS["User-Agent"], "Origin": "https://www.music-flo.com", "Referer": "https://www.music-flo.com/", "x-gm-app-name": "WEB"})],
     "youtube_music": [
+        fetch_youtube_music_playlist,
         lambda: fetch_youtube_music(client_version="2.0"),
         lambda: fetch_youtube_music(client_version="2.0", gl="KR", hl="ko", flags=False),
     ],
