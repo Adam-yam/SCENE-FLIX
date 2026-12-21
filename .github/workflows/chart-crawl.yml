@@ -31,6 +31,8 @@ jobs:
 
       - name: Run chart crawler
         run: python crawlers/crawl_chart.py
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
 
       - name: Commit and push if changed
         run: |
