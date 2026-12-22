@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T05:58:54Z",
+  "updated": "2026-12-22T07:58:42Z",
   "events": [
     {
       "date": "2026-07-06",
@@ -7597,7 +7597,7 @@
     {
       "id": "6af50e7574c3d63faa38c626",
       "date": "2026-12-24",
-      "time": "",
+      "time": "16:30",
       "title": "2026 SBS 가요대전 30th",
       "detail": "",
       "type": "concert",
@@ -7913,15 +7913,6 @@
       "endTimeHidden": false
     },
     {
-      "id": "6b1ff66923e427634b1f403b",
-      "date": "2026-12-31",
-      "time": "",
-      "title": "2026 MBC 가요대제전",
-      "detail": "",
-      "type": "concert",
-      "source": "mnetplus"
-    },
-    {
       "id": "1151908",
       "date": "2026-12-31",
       "time": "19:00",
@@ -7950,6 +7941,15 @@
       "start": "2026-12-31T20:50:00+09:00",
       "end": "2026-12-31T20:50:00+09:00",
       "endTimeHidden": true
+    },
+    {
+      "id": "6b1ff66923e427634b1f403b",
+      "date": "2026-12-31",
+      "time": "20:50",
+      "title": "2026 MBC 가요대제전",
+      "detail": "",
+      "type": "concert",
+      "source": "mnetplus"
     }
   ]
 }
