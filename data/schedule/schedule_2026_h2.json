@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T01:58:43Z",
+  "updated": "2026-12-23T11:58:47Z",
   "events": [
     {
       "date": "2026-07-06",
@@ -7533,6 +7533,21 @@
       "start": "2026-11-03T00:00:00+09:00",
       "end": "2026-12-31T00:00:00+09:00",
       "endTimeHidden": false
+    },
+    {
+      "id": "1159785",
+      "date": "2026-12-23",
+      "time": "20:00",
+      "title": "2026 KGMA Behind",
+      "detail": "",
+      "type": "broadcast",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/b6ecbd87",
+      "location": "",
+      "allDay": false,
+      "start": "2026-12-23T20:00:00+09:00",
+      "end": "2026-12-23T20:03:00+09:00",
+      "endTimeHidden": true
     },
     {
       "id": "1131475",
