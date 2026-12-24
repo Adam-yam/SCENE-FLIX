@@ -1376,27 +1376,11 @@ header {
   height: 100%;
   object-fit: cover;
 }
+.dur-badge,
 .last-watched-badge {
   position: absolute;
-  bottom: 6px;
-  left: 6px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  padding: 2px 7px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px) saturate(1.6);
-  -webkit-backdrop-filter: blur(8px) saturate(1.6);
-  pointer-events: none;
-  z-index: 3;
-}
-.dur-badge {
-  position: absolute;
   bottom: 4px;
-  right: 4px;
+  white-space: nowrap;
   color: #fff;
   font-size: 12px;
   letter-spacing: 0.01em;
@@ -1407,33 +1391,73 @@ header {
   pointer-events: none;
   z-index: 3;
 }
+.dur-badge {
+  right: 4px;
+}
+.last-watched-badge {
+  left: 4px;
+}
 @supports (container-type: inline-size) {
-  .dur-badge {
+  .dur-badge,
+  .last-watched-badge {
     bottom: clamp(2px, 1.6cqw, 4px);
-    right: clamp(2px, 1.6cqw, 4px);
     font-size: clamp(9px, 4.9cqw, 13px);
     padding: clamp(1px, 0.8cqw, 2px) clamp(2px, 1.6cqw, 4px);
     border-radius: clamp(4px, 2.4cqw, 8px);
   }
+  .dur-badge {
+    right: clamp(2px, 1.6cqw, 4px);
+  }
+  .last-watched-badge {
+    left: clamp(2px, 1.6cqw, 4px);
+  }
 }
 .watched-badge {
   position: absolute;
-  top: 6px;
-  background: rgba(20, 120, 80, 0.55);
-  color: #fff;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  padding: 2px 7px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px) saturate(1.6);
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat,
+          linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(0, 0, 0, 0.28) 100%),
+          rgba(0, 0, 0, 0.35);
   -webkit-backdrop-filter: blur(8px) saturate(1.6);
+  backdrop-filter: blur(8px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+          0 2px 8px rgba(0, 0, 0, 0.28);
   pointer-events: none;
   z-index: 3;
 }
-.watched-badge::before {
-  content: "✓ ";
+.thumb::after,
+.shorts-thumb-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: background 0.2s;
+}
+:is(.vcard, .shorts-card):has(.watched-badge) :is(.thumb, .shorts-thumb-wrap)::after {
+  background: rgba(0, 0, 0, 0.4);
+}
+:is(.vcard, .shorts-card):has(.watched-badge) :is(.csong, .csong-multi, .shorts-title) {
+  opacity: 0.55;
+}
+:root[data-theme="light"] :is(.vcard, .shorts-card):has(.watched-badge) :is(.csong, .csong-multi, .shorts-title),
+:is(.vcard, .shorts-card):has(.watched-badge) :is(.cdate, .shorts-date) {
+  opacity: 0.7;
+}
+@media (hover: hover) {
+  :is(.vcard, .shorts-card):has(.watched-badge):hover :is(.thumb, .shorts-thumb-wrap)::after {
+    background: rgba(0, 0, 0, 0.15);
+  }
+  :is(.vcard, .shorts-card):has(.watched-badge):hover :is(.csong, .csong-multi, .cdate, .shorts-title, .shorts-date) {
+    opacity: 0.85;
+  }
 }
 .play-ring {
   position: absolute;
@@ -1441,17 +1465,14 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  transition: opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-  background: rgba(0, 0, 0, 0.25);
+  z-index: 2;
+  transition: background 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .play-ring svg {
   width: 40px;
   height: 40px;
-  background: rgba(30, 30, 32, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
-          0 4px 14px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 50%;
   padding: 11px 10px 11px 13px;
   box-sizing: border-box;
@@ -1755,7 +1776,10 @@ header {
     box-shadow: var(--glass-shadow),
             inset 0 1px 0 var(--glass-highlight);
   }
-  .vcard:hover .play-ring {
+  :is(.vcard, .shorts-card):hover .play-ring {
+    background: rgba(0, 0, 0, 0.25);
+  }
+  :is(.vcard, .shorts-card):hover .play-ring svg {
     opacity: 1;
   }
   .thumb img {
@@ -2922,24 +2946,6 @@ header {
   object-fit: cover;
   object-position: center;
   display: block;
-}
-.shorts-play-ring {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.shorts-card:hover .shorts-play-ring {
-  opacity: 1;
-}
-.shorts-play-ring svg {
-  width: 32px;
-  height: 32px;
-  color: #fff;
-  drop-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 .shorts-channel-badge {
   position: absolute;
@@ -4681,7 +4687,9 @@ header {
 .thumb {
   background: var(--card);
 }
-.dur-badge {
+.dur-badge,
+.last-watched-badge,
+.play-ring svg {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(0, 0, 0, 0.28) 100%);
   backdrop-filter: blur(8px) saturate(1.6);
   -webkit-backdrop-filter: blur(8px) saturate(1.6);
@@ -4694,13 +4702,11 @@ header {
   box-sizing: border-box;
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .dur-badge {
+  .dur-badge,
+  .last-watched-badge,
+  .play-ring svg {
     background: rgba(0, 0, 0, 0.6);
   }
-}
-.last-watched-badge,
-      .watched-badge {
-  border-radius: 8px;
 }
 .csong,
       .csong-multi {
@@ -5279,10 +5285,6 @@ header {
 .cbody .card-act svg {
   width: 16px;
   height: 16px;
-}
-.watched-badge {
-  left: auto;
-  right: 6px;
 }
 @container (max-width: 270px) {
   .cbody {
@@ -6387,7 +6389,11 @@ html:has(:is(#scheduleExportDialog,#scheduleSubscribeDialog)[open]),body:has(:is
   }
   #scrollTop {
     right: calc(12px + var(--safe-right));
-    bottom: calc(96px + var(--safe-bottom));
+    bottom: calc(86px + var(--safe-bottom));
+    transition: color .18s ease, transform .3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body:has(#mobileBottomNav.nav-hidden:not(:focus-within)) #scrollTop {
+    transform: translateY(74px);
   }
   #scrollTop::before {
     background: var(--surf);
@@ -6837,16 +6843,6 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
   }
 }
 @media (hover: hover) {
-  .vcard:hover .play-ring {
-    -webkit-backdrop-filter: blur(2px);
-    backdrop-filter: blur(2px);
-  }
-  .vcard:hover .play-ring svg {
-    -webkit-backdrop-filter: blur(10px) saturate(1.8);
-    backdrop-filter: blur(10px) saturate(1.8);
-  }
-}
-@media (hover: hover) {
   .vcard > .vglow {
     position: absolute;
     inset: 0;
@@ -6872,6 +6868,61 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
 
 
 
+<style>
+@media (max-width: 700px) {
+  #mobileBottomNav.lg-on,
+  #scrollTop.lg-on {
+    background: rgba(22, 22, 26, 0.42);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 45%);
+    border-color: rgba(255, 255, 255, 0.18);
+    border-style: solid;
+    border-width: 1px;
+    -webkit-backdrop-filter: url(#navLiquidGlass) blur(3px) saturate(1.7);
+    backdrop-filter: url(#navLiquidGlass) blur(3px) saturate(1.7);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35),
+            inset 1px 1px 1px rgba(255, 255, 255, 0.35),
+            inset -1px -1px 1px rgba(255, 255, 255, 0.18),
+            inset 0 0 14px rgba(255, 255, 255, 0.08);
+  }
+  #scrollTop.lg-on {
+    width: 40px;
+    height: 40px;
+    right: calc(16px + var(--safe-right));
+    bottom: calc(90px + var(--safe-bottom));
+    border-radius: 20px;
+    -webkit-backdrop-filter: url(#topLiquidGlass) blur(3px) saturate(1.7);
+    backdrop-filter: url(#topLiquidGlass) blur(3px) saturate(1.7);
+  }
+  #scrollTop.lg-on::before {
+    display: none;
+  }
+  #scrollTop.lg-on:active {
+    background-color: rgba(127, 127, 127, 0.45);
+  }
+  :root[data-theme="light"] #mobileBottomNav.lg-on,
+  :root[data-theme="light"] #scrollTop.lg-on {
+    background-color: rgba(255, 255, 255, 0.45);
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+  #mobileBottomNav.lg-on .mob-nav-btn:not(.active) {
+    color: var(--text);
+  }
+}
+</style>
+<style>
+@media (max-width: 700px) {
+  #searchBar .search-input-wrap {
+    height: 34px;
+    box-sizing: border-box;
+    border-radius: 11px;
+  }
+  #searchBar .search-input-wrap input {
+    height: 100%;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+</style>
 </head>
 
   <body>
@@ -26000,20 +26051,20 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
           localStorage.setItem("rescene-watched", JSON.stringify([...WATCHED]));
         } catch {}
       }
+      function watchedBadgeHtml(vid) {
+        if (!WATCHED.has(vid)) return "";
+        const label = getCurrentT().watched_badge || "시청함";
+        return `<span class="watched-badge" role="img" aria-label="${_escHtml(label)}"></span>`;
+      }
       function markWatched(vid) {
         if (WATCHED.has(vid)) return;
         WATCHED.add(vid);
         saveWatched();
-        const card = document.getElementById("bvc-" + vid);
-        if (card) {
-          const thumb = card.querySelector(".thumb");
-          if (thumb && !thumb.querySelector(".watched-badge")) {
-            const badge = document.createElement("span");
-            badge.className = "watched-badge";
-            badge.textContent = getCurrentT().watched_badge || "시청함";
-            thumb.appendChild(badge);
-          }
-        }
+        document
+          .querySelectorAll(`[data-vid="${vid}"] :is(.thumb, .shorts-thumb-wrap)`)
+          .forEach((thumb) => {
+            thumb.insertAdjacentHTML("beforeend", watchedBadgeHtml(vid));
+          });
       }
       function toggleBookmark(e, vid) {
         e.preventDefault();
@@ -26441,13 +26492,12 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
       function _shortsThumbAttributes(vid) {
         return 'alt="" decoding="async" data-image="video" data-thumb-vid="' + _escHtml(vid) + '"';
       }
-      function buildThumbHtml(vid, badgeHtml, watched) {
-        const watchedLabel = getCurrentT().watched_badge || "시청함";
+      function buildThumbHtml(vid, badgeHtml) {
         return `<div class="thumb">
     <img ${_videoThumbAttributes(vid)}>
     ${_PLAY_RING_SVG}
     ${badgeHtml}
-    ${watched ? `<span class="watched-badge">${watchedLabel}</span>` : ""}
+    ${watchedBadgeHtml(vid)}
     ${_videoDuration(vid) ? `<span class="dur-badge">${_videoDuration(vid)}</span>` : ""}
   </div>`;
       }
@@ -26936,7 +26986,6 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
         pfx,
         item,
         delay,
-        isWatched,
         initialSearch,
         bodyHtml,
       ) {
@@ -26947,7 +26996,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
             ? item._src
             : item.type;
         return `<a class="vcard card-base hover-lift ${tbClass}" id="${pfx}-${item.vid}" href="${ytUrl(item.vid)}" target="_blank" rel="noopener" data-vid="${item.vid}" style="animation-delay:${delay}" data-search="${_escHtml(initialSearch)}">
-    ${buildThumbHtml(item.vid, kindBadgeHtml(kind), isWatched)}
+    ${buildThumbHtml(item.vid, kindBadgeHtml(kind))}
     <div class="cbody">
       ${bodyHtml}
       ${musicTypeLabelHtml(kind)}
@@ -26957,7 +27006,6 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
       }
       function buildAllVideoCard(item, delay, idPrefix, _ML) {
         const pfx = idPrefix || "avc";
-        const isWatched = pfx === "bvc" && WATCHED.has(item.vid);
         const tb = TYPE_BADGE[item.type] || "tb-content";
         const tl = getTypeLabel(item.type);
         const m = item.meta || {};
@@ -26995,7 +27043,6 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
             pfx,
             item,
             delay,
-            isWatched,
             initialSearch,
             bodyHtml,
           );
@@ -27024,7 +27071,6 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
             pfx,
             item,
             delay,
-            isWatched,
             initialSearch,
             bodyHtml,
           );
@@ -27054,7 +27100,6 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
             pfx,
             item,
             delay,
-            isWatched,
             initialSearch,
             bodyHtml,
           );
@@ -27084,7 +27129,6 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
             pfx,
             item,
             delay,
-            isWatched,
             initialSearch,
             bodyHtml,
           );
@@ -27103,7 +27147,6 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
           pfx,
           item,
           delay,
-          isWatched,
           initialSearch,
           bodyHtml,
         );
@@ -29513,7 +29556,8 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
           card.dataset.vid = item.vid;
           card.innerHTML = `<div class="shorts-thumb-wrap">
         <img ${_shortsThumbAttributes(item.vid)}>
-        <div class="shorts-play-ring"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+        ${_PLAY_RING_SVG}
+        ${watchedBadgeHtml(item.vid)}
         ${label ? `<span class="shorts-channel-badge">${_kwHl(label, hlq)}</span>` : ""}
       </div>
       <div class="shorts-body">
@@ -32089,6 +32133,74 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
     loadProjects();
   })();
 
+})();
+</script>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <filter id="navLiquidGlass" x="0" y="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+  <filter id="topLiquidGlass" x="0" y="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="24" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
+<script>
+(() => {
+  if (!/Chrome\/\d/.test(navigator.userAgent) || !window.ResizeObserver) return;
+  const attach = (nav, filterId) => {
+  if (!nav) return;
+  const filter = document.getElementById(filterId);
+  const image = filter.querySelector("feImage");
+  const canvas = document.createElement("canvas");
+  const draw = () => {
+    const w = nav.offsetWidth;
+    const h = nav.offsetHeight;
+    if (!w || !h) return;
+    const radius = Math.min(parseFloat(getComputedStyle(nav).borderTopLeftRadius) || 0, w / 2, h / 2);
+    const bezel = Math.min(18, h * 0.3);
+    canvas.width = w;
+    canvas.height = h;
+    const context = canvas.getContext("2d");
+    const map = context.createImageData(w, h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const px = x + 0.5 - w / 2;
+        const py = y + 0.5 - h / 2;
+        const qx = Math.abs(px) - (w / 2 - radius);
+        const qy = Math.abs(py) - (h / 2 - radius);
+        const corner = Math.hypot(Math.max(qx, 0), Math.max(qy, 0));
+        const depth = radius - corner - Math.min(Math.max(qx, qy), 0);
+        const power = Math.max(0, 1 - Math.max(depth, 0) / bezel) ** 2;
+        let nx = 0;
+        let ny = 0;
+        if (corner > 0) {
+          nx = (Math.max(qx, 0) / corner) * Math.sign(px);
+          ny = (Math.max(qy, 0) / corner) * Math.sign(py);
+        } else if (qx > qy) {
+          nx = Math.sign(px);
+        } else {
+          ny = Math.sign(py);
+        }
+        const i = (y * w + x) * 4;
+        map.data[i] = 128 - nx * power * 127;
+        map.data[i + 1] = 128 - ny * power * 127;
+        map.data[i + 2] = 128;
+        map.data[i + 3] = 255;
+      }
+    }
+    context.putImageData(map, 0, 0);
+    for (const node of [filter, image]) {
+      node.setAttribute("width", w);
+      node.setAttribute("height", h);
+    }
+    image.setAttribute("href", canvas.toDataURL());
+    nav.classList.add("lg-on");
+  };
+  new ResizeObserver(draw).observe(nav);
+  };
+  attach(document.getElementById("mobileBottomNav"), "navLiquidGlass");
+  attach(document.getElementById("scrollTop"), "topLiquidGlass");
 })();
 </script>
 </body>
