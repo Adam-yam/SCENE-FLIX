@@ -6923,6 +6923,34 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
   }
 }
 </style>
+<style>
+@media (min-width: 701px) {
+  .song-nav-outer.lg-on,
+  #subSidebar.lg-on {
+    background: rgba(22, 22, 26, 0.42);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 30%);
+    border-color: rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: url(#sideLiquidGlass) blur(3px) saturate(1.7);
+    backdrop-filter: url(#sideLiquidGlass) blur(3px) saturate(1.7);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35),
+            inset 1px 1px 1px rgba(255, 255, 255, 0.35),
+            inset -1px -1px 1px rgba(255, 255, 255, 0.18),
+            inset 0 0 14px rgba(255, 255, 255, 0.08);
+  }
+  #subSidebar.lg-on {
+    -webkit-backdrop-filter: url(#subLiquidGlass) blur(12px) saturate(1.7);
+    backdrop-filter: url(#subLiquidGlass) blur(12px) saturate(1.7);
+  }
+  :root[data-theme="light"] .song-nav-outer.lg-on,
+  :root[data-theme="light"] #subSidebar.lg-on {
+    background-color: rgba(255, 255, 255, 0.45);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12),
+            inset 1px 1px 1px rgba(255, 255, 255, 0.9),
+            inset -1px -1px 1px rgba(255, 255, 255, 0.6);
+  }
+}
+</style>
 </head>
 
   <body>
@@ -32234,6 +32262,14 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
     <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
     <feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G" />
   </filter>
+  <filter id="sideLiquidGlass" x="0" y="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+  <filter id="subLiquidGlass" x="0" y="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
   <filter id="topLiquidGlass" x="0" y="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
     <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
     <feDisplacementMap in="SourceGraphic" in2="map" scale="24" xChannelSelector="R" yChannelSelector="G" />
@@ -32291,10 +32327,16 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
     image.setAttribute("href", canvas.toDataURL());
     nav.classList.add("lg-on");
   };
-  new ResizeObserver(draw).observe(nav);
+  let timer;
+  new ResizeObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(draw, 120);
+  }).observe(nav);
   };
   attach(document.getElementById("mobileBottomNav"), "navLiquidGlass");
   attach(document.getElementById("scrollTop"), "topLiquidGlass");
+  attach(document.querySelector(".song-nav-outer"), "sideLiquidGlass");
+  attach(document.getElementById("subSidebar"), "subLiquidGlass");
 })();
 </script>
 </body>
