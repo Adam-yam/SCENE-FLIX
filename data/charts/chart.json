@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T07:01:20.814455+09:00",
+  "updatedAt": "2026-12-26T08:01:09.985478+09:00",
   "platforms": [
     "melon",
     "genie",
@@ -22,7 +22,7 @@
       "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-12-26T04:01:09.820376+09:00",
-      "lastAttemptAt": "2026-12-26T07:01:20.814455+09:00",
+      "lastAttemptAt": "2026-12-26T08:01:09.985478+09:00",
       "reason": "fetch_failed",
       "method": "primary",
       "attempts": [
@@ -42,11 +42,11 @@
       "source": "https://app.genie.co.kr/chart/j_RealTimeRankSongList.json?pg=1&pgsize=100",
       "chartLabel": "실시간 TOP200",
       "sourceKind": "first_party",
-      "sourcePeriod": "07:00",
+      "sourcePeriod": "08:00",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-26T07:01:20.814455+09:00",
-      "lastAttemptAt": "2026-12-26T07:01:20.814455+09:00",
+      "lastSuccessAt": "2026-12-26T08:01:09.985478+09:00",
+      "lastAttemptAt": "2026-12-26T08:01:09.985478+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -64,8 +64,8 @@
       "sourcePeriod": "12월 26일 오전 7시 업데이트",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-26T07:01:20.814455+09:00",
-      "lastAttemptAt": "2026-12-26T07:01:20.814455+09:00",
+      "lastSuccessAt": "2026-12-26T08:01:09.985478+09:00",
+      "lastAttemptAt": "2026-12-26T08:01:09.985478+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -79,23 +79,17 @@
       "source": "https://m.bugs.co.kr/api/getChartTrack",
       "chartLabel": "실시간 TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-26T01:00:00+09:00",
-      "status": "stale",
+      "sourceUpdatedAt": "2026-12-26T08:00:00+09:00",
+      "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-26T06:01:25.713659+09:00",
-      "lastAttemptAt": "2026-12-26T07:01:20.814455+09:00",
-      "reason": "fetch_failed",
+      "lastSuccessAt": "2026-12-26T08:01:09.985478+09:00",
+      "lastAttemptAt": "2026-12-26T08:01:09.985478+09:00",
+      "reason": null,
       "method": "primary",
       "attempts": [
         {
           "method": "primary",
-          "ok": false,
-          "error": "ConnectTimeout: HTTPSConnectionPool(host='m.bugs.co.kr', port=443): Max retries exceeded with url: /api/getChartTrack (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.bugs.co.kr', port=443) at "
-        },
-        {
-          "method": "fallback1",
-          "ok": false,
-          "error": "ConnectTimeout: HTTPSConnectionPool(host='music.bugs.co.kr', port=443): Max retries exceeded with url: /chart/track/realtime/total (Caused by ConnectTimeoutError(<HTTPSConnection(host='music.bugs.co.k"
+          "ok": true
         }
       ]
     },
@@ -103,11 +97,11 @@
       "source": "https://api.music-flo.com/display/v1/browser/chart/1/list?mixYn=N",
       "chartLabel": "24시간 집계 TOP100",
       "sourceKind": "first_party",
-      "sourcePeriod": "24시간 집계 (07시 기준)",
+      "sourcePeriod": "24시간 집계 (08시 기준)",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-26T07:01:20.814455+09:00",
-      "lastAttemptAt": "2026-12-26T07:01:20.814455+09:00",
+      "lastSuccessAt": "2026-12-26T08:01:09.985478+09:00",
+      "lastAttemptAt": "2026-12-26T08:01:09.985478+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -127,7 +121,7 @@
       "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-11-19T20:00:51.945899+09:00",
-      "lastAttemptAt": "2026-12-26T07:01:20.814455+09:00",
+      "lastAttemptAt": "2026-12-26T08:01:09.985478+09:00",
       "reason": "fetch_failed",
       "attempts": [
         {
@@ -162,8 +156,8 @@
       "verification": "not_compared_with_official",
       "status": "stale",
       "freshness": "outdated",
-      "lastSuccessAt": "2026-12-26T07:01:20.814455+09:00",
-      "lastAttemptAt": "2026-12-26T07:01:20.814455+09:00",
+      "lastSuccessAt": "2026-12-26T08:01:09.985478+09:00",
+      "lastAttemptAt": "2026-12-26T08:01:09.985478+09:00",
       "reason": "source_outdated",
       "method": "primary",
       "attempts": [
@@ -177,13 +171,13 @@
       "source": "https://rss.applemarketingtools.com/api/v2/kr/music/most-played/100/songs.json",
       "chartLabel": "한국 인기곡 TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-25T22:04:00+00:00",
-      "sourceRevision": "968cd401f5db4c728392f9f0941bc79fc96baef2f1bc101c4cc6d91e1efa549e",
+      "sourceUpdatedAt": "2026-12-25T23:02:34+00:00",
+      "sourceRevision": "86eabd23f13844c6cba8a8dd6bcbc49363a0f42e4f30b60d3956d7a970a9d93e",
       "previousRankBasis": "previous_distinct_successful_snapshot",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-26T07:01:20.814455+09:00",
-      "lastAttemptAt": "2026-12-26T07:01:20.814455+09:00",
+      "lastSuccessAt": "2026-12-26T08:01:09.985478+09:00",
+      "lastAttemptAt": "2026-12-26T08:01:09.985478+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -203,7 +197,7 @@
       "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-12-26T04:01:09.820376+09:00",
-      "lastAttemptAt": "2026-12-26T07:01:20.814455+09:00",
+      "lastAttemptAt": "2026-12-26T08:01:09.985478+09:00",
       "reason": "fetch_failed",
       "method": "primary",
       "attempts": [
@@ -223,8 +217,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-26T07:01:20.814455+09:00",
-      "lastAttemptAt": "2026-12-26T07:01:20.814455+09:00",
+      "lastSuccessAt": "2026-12-26T08:01:09.985478+09:00",
+      "lastAttemptAt": "2026-12-26T08:01:09.985478+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -241,27 +235,26 @@
       "sourceUpdatedAt": "2026-12-24T00:00:00+09:00",
       "sourcePeriod": "2026.12.24",
       "sourceDatePrecision": "date",
-      "status": "stale",
+      "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-26T06:01:25.713659+09:00",
-      "lastAttemptAt": "2026-12-26T07:01:20.814455+09:00",
-      "reason": "fetch_failed",
+      "lastSuccessAt": "2026-12-26T08:01:09.985478+09:00",
+      "lastAttemptAt": "2026-12-26T08:01:09.985478+09:00",
+      "reason": null,
       "method": "fallback2",
       "attempts": [
         {
           "method": "primary",
           "ok": false,
-          "error": "ConnectTimeout: HTTPSConnectionPool(host='music.bugs.co.kr', port=443): Max retries exceeded with url: /chart/track/day/total (Caused by ConnectTimeoutError(<HTTPSConnection(host='music.bugs.co.kr', p"
+          "error": "HTTPError: 403 Client Error: 403 for url: https://music.bugs.co.kr/chart/track/day/total"
         },
         {
           "method": "fallback1",
           "ok": false,
-          "error": "ConnectTimeout: HTTPSConnectionPool(host='music.bugs.co.kr', port=443): Max retries exceeded with url: /chart/track/day/total (Caused by ConnectTimeoutError(<HTTPSConnection(host='music.bugs.co.kr', p"
+          "error": "HTTPError: 403 Client Error: 403 for url: https://music.bugs.co.kr/chart/track/day/total"
         },
         {
           "method": "fallback2",
-          "ok": false,
-          "error": "ConnectTimeout: HTTPSConnectionPool(host='m.bugs.co.kr', port=443): Max retries exceeded with url: /api/getChartTrack (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.bugs.co.kr', port=443) at "
+          "ok": true
         }
       ]
     }
@@ -279,8 +272,8 @@
           "isReentry": false
         },
         "genie": {
-          "rank": 34,
-          "previousRank": 36,
+          "rank": 35,
+          "previousRank": 34,
           "isNew": null,
           "isReentry": false
         },
@@ -291,14 +284,14 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 10,
+          "rank": 11,
           "previousRank": 12,
           "isNew": false,
           "isReentry": false
         },
         "flo": {
           "rank": 39,
-          "previousRank": 40,
+          "previousRank": 39,
           "isNew": false,
           "isReentry": false
         },
@@ -316,7 +309,7 @@
         },
         "apple_music": {
           "rank": 18,
-          "previousRank": 17,
+          "previousRank": 18,
           "isNew": false,
           "isReentry": false
         },
@@ -353,7 +346,7 @@
         },
         "genie": {
           "rank": 32,
-          "previousRank": 37,
+          "previousRank": 32,
           "isNew": null,
           "isReentry": false
         },
@@ -364,13 +357,13 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 16,
-          "previousRank": 18,
+          "rank": 8,
+          "previousRank": 13,
           "isNew": false,
           "isReentry": false
         },
         "flo": {
-          "rank": 42,
+          "rank": 49,
           "previousRank": 42,
           "isNew": false,
           "isReentry": false
@@ -388,8 +381,8 @@
           "isReentry": false
         },
         "apple_music": {
-          "rank": 28,
-          "previousRank": 27,
+          "rank": 29,
+          "previousRank": 28,
           "isNew": false,
           "isReentry": false
         },
@@ -425,7 +418,7 @@
           "isReentry": false
         },
         "genie": {
-          "rank": 63,
+          "rank": 59,
           "previousRank": 63,
           "isNew": null,
           "isReentry": false
@@ -437,8 +430,8 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 36,
-          "previousRank": 47,
+          "rank": 34,
+          "previousRank": 41,
           "isNew": false,
           "isReentry": false
         },
@@ -461,8 +454,8 @@
           "isReentry": false
         },
         "apple_music": {
-          "rank": 99,
-          "previousRank": 92,
+          "rank": 98,
+          "previousRank": 99,
           "isNew": false,
           "isReentry": false
         },
@@ -498,7 +491,7 @@
           "isReentry": false
         },
         "genie": {
-          "rank": 58,
+          "rank": 54,
           "previousRank": 58,
           "isNew": null,
           "isReentry": false
@@ -510,14 +503,14 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 65,
-          "previousRank": 37,
+          "rank": 66,
+          "previousRank": 63,
           "isNew": false,
           "isReentry": false
         },
         "flo": {
-          "rank": 68,
-          "previousRank": 67,
+          "rank": 69,
+          "previousRank": 68,
           "isNew": false,
           "isReentry": false
         },
@@ -565,8 +558,8 @@
           "isReentry": false
         },
         "genie": {
-          "rank": 85,
-          "previousRank": 78,
+          "rank": 82,
+          "previousRank": 85,
           "isNew": null,
           "isReentry": false
         },
@@ -577,14 +570,14 @@
           "isReentry": false
         },
         "bugs": {
-          "rank": 38,
-          "previousRank": 46,
+          "rank": 32,
+          "previousRank": 38,
           "isNew": false,
           "isReentry": false
         },
         "flo": {
-          "rank": 80,
-          "previousRank": 81,
+          "rank": 76,
+          "previousRank": 80,
           "isNew": false,
           "isReentry": false
         },
@@ -658,25 +651,6 @@
       }
     },
     {
-      "songName": "Inside Out",
-      "artistName": "RESCENE",
-      "albumImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b3/df/b7/b3dfb7ba-715f-1f5a-5528-eb82acd5225a/888272191394_Cover.jpg/600x600bb.jpg",
-      "ranks": {
-        "youtube_music": {
-          "rank": 5,
-          "previousRank": 10,
-          "isNew": false,
-          "isReentry": false
-        },
-        "spotify": {
-          "rank": 17,
-          "previousRank": 15,
-          "isNew": false,
-          "isReentry": false
-        }
-      }
-    },
-    {
       "songName": "Runaway",
       "artistName": "RESCENE (리센느)",
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/133/12/413/13312413_20260406143448_500.jpg?0d1b1aec895dbf60aa601748ddf64dd9/melon/resize/144/optimize/90",
@@ -684,6 +658,12 @@
         "melon": {
           "rank": 69,
           "previousRank": 69,
+          "isNew": false,
+          "isReentry": false
+        },
+        "bugs": {
+          "rank": 83,
+          "previousRank": 100,
           "isNew": false,
           "isReentry": false
         },
@@ -702,6 +682,25 @@
         "bugs_daily": {
           "rank": 100,
           "previousRank": 91,
+          "isNew": false,
+          "isReentry": false
+        }
+      }
+    },
+    {
+      "songName": "Inside Out",
+      "artistName": "RESCENE",
+      "albumImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b3/df/b7/b3dfb7ba-715f-1f5a-5528-eb82acd5225a/888272191394_Cover.jpg/600x600bb.jpg",
+      "ranks": {
+        "youtube_music": {
+          "rank": 5,
+          "previousRank": 10,
+          "isNew": false,
+          "isReentry": false
+        },
+        "spotify": {
+          "rank": 17,
+          "previousRank": 15,
           "isNew": false,
           "isReentry": false
         }
