@@ -176,8 +176,8 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   attach(document.getElementById("mobileBottomNav"), "navLiquidGlass");
   attach(document.getElementById("scrollTop"), "topLiquidGlass", 32);
-  attach(document.querySelector(".song-nav-outer"), "sideLiquidGlass");
-  attach(document.getElementById("subSidebar"), "subLiquidGlass");
+  document.querySelector(".song-nav-outer")?.classList.add("lg-on", "lg-nolens");
+  document.getElementById("subSidebar")?.classList.add("lg-on", "lg-nolens");
 });
     </script>
     <style id="scene-design-styles">
