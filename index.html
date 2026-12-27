@@ -85,6 +85,100 @@
         if (localStorage.getItem("rescene-sidebar") === "collapsed")
           document.documentElement.setAttribute("data-sb", "collapsed");
       } catch (e) {}
+document.addEventListener("DOMContentLoaded", () => {
+  if (!window.ResizeObserver) return;
+  const lens = /Chrome\/\d/.test(navigator.userAgent);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", "0");
+  svg.setAttribute("height", "0");
+  svg.setAttribute("aria-hidden", "true");
+  svg.style.position = "absolute";
+  document.body.append(svg);
+  const createFilter = (id, scale) => {
+    const channels = [
+      ["r", 1.1, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"],
+      ["g", 1, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"],
+      ["b", 0.9, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"],
+    ];
+    svg.insertAdjacentHTML(
+      "beforeend",
+      `<filter id="${id}" x="0" y="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+        <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
+        ${channels
+          .map(
+            ([name, ratio, matrix]) =>
+              `<feDisplacementMap in="SourceGraphic" in2="map" scale="${Math.round(scale * ratio)}" xChannelSelector="R" yChannelSelector="G" /><feColorMatrix values="${matrix}" result="${name}" />`,
+          )
+          .join("")}
+        <feBlend in="r" in2="g" mode="screen" result="rg" />
+        <feBlend in="rg" in2="b" mode="screen" />
+      </filter>`,
+    );
+    return svg.lastElementChild;
+  };
+  const attach = (nav, filterId, scale = 48) => {
+  if (!nav) return;
+  const filter = createFilter(filterId, scale);
+  const image = filter.querySelector("feImage");
+  const canvas = document.createElement("canvas");
+  const draw = () => {
+    nav.classList.add("lg-on");
+    nav.classList.toggle("lg-nolens", !lens);
+    if (!lens) return;
+    const w = nav.offsetWidth;
+    const h = nav.offsetHeight;
+    if (!w || !h) return;
+    const radius = Math.min(parseFloat(getComputedStyle(nav).borderTopLeftRadius) || 0, w / 2, h / 2);
+    const bezel = Math.min(24, Math.min(w, h) * 0.4);
+    canvas.width = w;
+    canvas.height = h;
+    const context = canvas.getContext("2d");
+    const map = context.createImageData(w, h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const px = x + 0.5 - w / 2;
+        const py = y + 0.5 - h / 2;
+        const qx = Math.abs(px) - (w / 2 - radius);
+        const qy = Math.abs(py) - (h / 2 - radius);
+        const corner = Math.hypot(Math.max(qx, 0), Math.max(qy, 0));
+        const depth = radius - corner - Math.min(Math.max(qx, qy), 0);
+        const power = Math.max(0, 1 - Math.max(depth, 0) / bezel) ** 2;
+        let nx = 0;
+        let ny = 0;
+        if (corner > 0) {
+          nx = (Math.max(qx, 0) / corner) * Math.sign(px);
+          ny = (Math.max(qy, 0) / corner) * Math.sign(py);
+        } else if (qx > qy) {
+          nx = Math.sign(px);
+        } else {
+          ny = Math.sign(py);
+        }
+        const i = (y * w + x) * 4;
+        map.data[i] = 128 - nx * power * 127;
+        map.data[i + 1] = 128 - ny * power * 127;
+        map.data[i + 2] = 128;
+        map.data[i + 3] = 255;
+      }
+    }
+    context.putImageData(map, 0, 0);
+    for (const node of [filter, image]) {
+      node.setAttribute("width", w);
+      node.setAttribute("height", h);
+    }
+    image.setAttribute("href", canvas.toDataURL());
+  };
+  let timer;
+  new ResizeObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(draw, 120);
+  }).observe(nav);
+  };
+  attach(document.getElementById("mobileBottomNav"), "navLiquidGlass");
+  attach(document.getElementById("scrollTop"), "topLiquidGlass", 32);
+  attach(document.querySelector(".song-nav-outer"), "sideLiquidGlass");
+  attach(document.getElementById("subSidebar"), "subLiquidGlass");
+});
     </script>
     <style id="scene-design-styles">
 .data-state {
@@ -6863,54 +6957,62 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
   }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; } }
-</style>
-  
-
-
-
-<style>
 @media (max-width: 700px) {
   #mobileBottomNav.lg-on,
   #scrollTop.lg-on {
-    background: rgba(22, 22, 26, 0.42);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 45%);
-    border-color: rgba(255, 255, 255, 0.18);
-    border-style: solid;
-    border-width: 1px;
-    -webkit-backdrop-filter: url(#navLiquidGlass) blur(3px) saturate(1.7);
-    backdrop-filter: url(#navLiquidGlass) blur(3px) saturate(1.7);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35),
-            inset 1px 1px 1px rgba(255, 255, 255, 0.35),
-            inset -1px -1px 1px rgba(255, 255, 255, 0.18),
-            inset 0 0 14px rgba(255, 255, 255, 0.08);
+    --lg-content: #fff;
+    --lg-muted: rgba(255, 255, 255, 0.88);
+    --lg-pill: rgba(255, 255, 255, 0.14);
+    background: rgba(18, 18, 18, 0.28);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18),
+            inset 1px 1px 0 -0.5px rgba(255, 255, 255, 0.55),
+            inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.3);
+  }
+  :root[data-theme="light"] #mobileBottomNav.lg-on,
+  :root[data-theme="light"] #scrollTop.lg-on {
+    --lg-content: #000;
+    --lg-muted: rgba(0, 0, 0, 0.82);
+    --lg-pill: rgba(0, 0, 0, 0.09);
+    background: rgba(250, 250, 250, 0.42);
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+  }
+  #mobileBottomNav.lg-on {
+    border-radius: 999px;
+    -webkit-backdrop-filter: url(#navLiquidGlass) blur(8px) saturate(1.5);
+    backdrop-filter: url(#navLiquidGlass) blur(8px) saturate(1.5);
   }
   #scrollTop.lg-on {
     width: 40px;
     height: 40px;
     right: calc(16px + var(--safe-right));
     bottom: calc(90px + var(--safe-bottom));
-    border-radius: 20px;
-    -webkit-backdrop-filter: url(#topLiquidGlass) blur(3px) saturate(1.7);
-    backdrop-filter: url(#topLiquidGlass) blur(3px) saturate(1.7);
+    border-radius: 999px;
+    color: var(--lg-content);
+    -webkit-backdrop-filter: url(#topLiquidGlass) blur(8px) saturate(1.5);
+    backdrop-filter: url(#topLiquidGlass) blur(8px) saturate(1.5);
   }
   #scrollTop.lg-on::before {
     display: none;
   }
   #scrollTop.lg-on:active {
-    background-color: rgba(127, 127, 127, 0.45);
+    background-color: var(--lg-pill);
   }
-  :root[data-theme="light"] #mobileBottomNav.lg-on,
-  :root[data-theme="light"] #scrollTop.lg-on {
-    background-color: rgba(255, 255, 255, 0.45);
-    border-color: rgba(255, 255, 255, 0.6);
+  #mobileBottomNav.lg-on .mob-nav-btn {
+    color: var(--lg-muted);
   }
-  #mobileBottomNav.lg-on .mob-nav-btn:not(.active) {
-    color: var(--text);
+  #mobileBottomNav.lg-on .mob-nav-btn.active,
+  #mobileBottomNav.lg-on .mob-nav-btn.active svg {
+    color: var(--lg-content);
   }
-}
-</style>
-<style>
-@media (max-width: 700px) {
+  #mobileBottomNav.lg-on .mob-nav-btn.active svg {
+    stroke: var(--lg-content);
+  }
+  #mobileBottomNav.lg-on #navIndicator {
+    background: var(--lg-pill);
+    border-radius: 999px;
+  }
   #searchBar .search-input-wrap {
     height: 34px;
     box-sizing: border-box;
@@ -6922,35 +7024,72 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
     padding-bottom: 0;
   }
 }
-</style>
-<style>
 @media (min-width: 701px) {
   .song-nav-outer.lg-on,
   #subSidebar.lg-on {
-    background: rgba(22, 22, 26, 0.42);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 30%);
-    border-color: rgba(255, 255, 255, 0.18);
-    -webkit-backdrop-filter: url(#sideLiquidGlass) blur(3px) saturate(1.7);
-    backdrop-filter: url(#sideLiquidGlass) blur(3px) saturate(1.7);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35),
-            inset 1px 1px 1px rgba(255, 255, 255, 0.35),
-            inset -1px -1px 1px rgba(255, 255, 255, 0.18),
-            inset 0 0 14px rgba(255, 255, 255, 0.08);
-  }
-  #subSidebar.lg-on {
-    -webkit-backdrop-filter: url(#subLiquidGlass) blur(12px) saturate(1.7);
-    backdrop-filter: url(#subLiquidGlass) blur(12px) saturate(1.7);
+    --lg-content: #fff;
+    --lg-muted: rgba(255, 255, 255, 0.88);
+    --lg-pill: rgba(255, 255, 255, 0.14);
+    background: rgba(18, 18, 18, 0.28);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18),
+            inset 1px 1px 0 -0.5px rgba(255, 255, 255, 0.55),
+            inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.3);
   }
   :root[data-theme="light"] .song-nav-outer.lg-on,
   :root[data-theme="light"] #subSidebar.lg-on {
-    background-color: rgba(255, 255, 255, 0.45);
-    border-color: rgba(255, 255, 255, 0.6);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12),
-            inset 1px 1px 1px rgba(255, 255, 255, 0.9),
-            inset -1px -1px 1px rgba(255, 255, 255, 0.6);
+    --lg-content: #000;
+    --lg-muted: rgba(0, 0, 0, 0.82);
+    --lg-pill: rgba(0, 0, 0, 0.09);
+    background: rgba(250, 250, 250, 0.42);
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+  }
+  .song-nav-outer.lg-on {
+    -webkit-backdrop-filter: url(#sideLiquidGlass) blur(8px) saturate(1.5);
+    backdrop-filter: url(#sideLiquidGlass) blur(8px) saturate(1.5);
+  }
+  #subSidebar.lg-on {
+    -webkit-backdrop-filter: url(#subLiquidGlass) blur(12px) saturate(1.5);
+    backdrop-filter: url(#subLiquidGlass) blur(12px) saturate(1.5);
+  }
+  .song-nav-outer.lg-on .section-tab,
+  #subSidebar.lg-on .song-tab {
+    border-radius: 999px;
+    color: var(--lg-muted);
+  }
+  .song-nav-outer.lg-on .section-tab.active,
+  .song-nav-outer.lg-on .section-tab.active svg,
+  #subSidebar.lg-on .song-tab.active {
+    color: var(--lg-content);
+  }
+  .song-nav-outer.lg-on .section-tab.active,
+  #subSidebar.lg-on .song-tab.active {
+    background: var(--lg-pill);
+  }
+}
+@media (max-width: 700px) {
+  #mobileBottomNav.lg-on.lg-nolens,
+  #scrollTop.lg-on.lg-nolens {
+    -webkit-backdrop-filter: blur(8px) saturate(1.5);
+    backdrop-filter: blur(8px) saturate(1.5);
+  }
+}
+@media (min-width: 701px) {
+  .song-nav-outer.lg-on.lg-nolens {
+    -webkit-backdrop-filter: blur(8px) saturate(1.5);
+    backdrop-filter: blur(8px) saturate(1.5);
+  }
+  #subSidebar.lg-on.lg-nolens {
+    -webkit-backdrop-filter: blur(12px) saturate(1.5);
+    backdrop-filter: blur(12px) saturate(1.5);
   }
 }
 </style>
+  
+
+
+
 </head>
 
   <body>
@@ -32301,88 +32440,6 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
     loadProjects();
   })();
 
-})();
-</script>
-<svg width="0" height="0" style="position: absolute" aria-hidden="true">
-  <filter id="navLiquidGlass" x="0" y="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-    <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
-    <feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G" />
-  </filter>
-  <filter id="sideLiquidGlass" x="0" y="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-    <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
-    <feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G" />
-  </filter>
-  <filter id="subLiquidGlass" x="0" y="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-    <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
-    <feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G" />
-  </filter>
-  <filter id="topLiquidGlass" x="0" y="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-    <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
-    <feDisplacementMap in="SourceGraphic" in2="map" scale="24" xChannelSelector="R" yChannelSelector="G" />
-  </filter>
-</svg>
-<script>
-(() => {
-  if (!/Chrome\/\d/.test(navigator.userAgent) || !window.ResizeObserver) return;
-  const attach = (nav, filterId) => {
-  if (!nav) return;
-  const filter = document.getElementById(filterId);
-  const image = filter.querySelector("feImage");
-  const canvas = document.createElement("canvas");
-  const draw = () => {
-    const w = nav.offsetWidth;
-    const h = nav.offsetHeight;
-    if (!w || !h) return;
-    const radius = Math.min(parseFloat(getComputedStyle(nav).borderTopLeftRadius) || 0, w / 2, h / 2);
-    const bezel = Math.min(18, h * 0.3);
-    canvas.width = w;
-    canvas.height = h;
-    const context = canvas.getContext("2d");
-    const map = context.createImageData(w, h);
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const px = x + 0.5 - w / 2;
-        const py = y + 0.5 - h / 2;
-        const qx = Math.abs(px) - (w / 2 - radius);
-        const qy = Math.abs(py) - (h / 2 - radius);
-        const corner = Math.hypot(Math.max(qx, 0), Math.max(qy, 0));
-        const depth = radius - corner - Math.min(Math.max(qx, qy), 0);
-        const power = Math.max(0, 1 - Math.max(depth, 0) / bezel) ** 2;
-        let nx = 0;
-        let ny = 0;
-        if (corner > 0) {
-          nx = (Math.max(qx, 0) / corner) * Math.sign(px);
-          ny = (Math.max(qy, 0) / corner) * Math.sign(py);
-        } else if (qx > qy) {
-          nx = Math.sign(px);
-        } else {
-          ny = Math.sign(py);
-        }
-        const i = (y * w + x) * 4;
-        map.data[i] = 128 - nx * power * 127;
-        map.data[i + 1] = 128 - ny * power * 127;
-        map.data[i + 2] = 128;
-        map.data[i + 3] = 255;
-      }
-    }
-    context.putImageData(map, 0, 0);
-    for (const node of [filter, image]) {
-      node.setAttribute("width", w);
-      node.setAttribute("height", h);
-    }
-    image.setAttribute("href", canvas.toDataURL());
-    nav.classList.add("lg-on");
-  };
-  let timer;
-  new ResizeObserver(() => {
-    clearTimeout(timer);
-    timer = setTimeout(draw, 120);
-  }).observe(nav);
-  };
-  attach(document.getElementById("mobileBottomNav"), "navLiquidGlass");
-  attach(document.getElementById("scrollTop"), "topLiquidGlass");
-  attach(document.querySelector(".song-nav-outer"), "sideLiquidGlass");
-  attach(document.getElementById("subSidebar"), "subLiquidGlass");
 })();
 </script>
 </body>
