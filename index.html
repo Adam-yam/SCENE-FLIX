@@ -176,8 +176,6 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   attach(document.getElementById("mobileBottomNav"), "navLiquidGlass");
   attach(document.getElementById("scrollTop"), "topLiquidGlass", 32);
-  document.querySelector(".song-nav-outer")?.classList.add("lg-on", "lg-nolens");
-  document.getElementById("subSidebar")?.classList.add("lg-on", "lg-nolens");
 });
     </script>
     <style id="scene-design-styles">
@@ -7085,6 +7083,96 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
     backdrop-filter: blur(12px) saturate(1.5);
   }
 }
+#aboutMode .ab-group {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(0px) saturate(1.5);
+  backdrop-filter: blur(0px) saturate(1.5);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22),
+          inset 1px 1px 0 -0.5px rgba(255, 255, 255, 0.55),
+          inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.3);
+}
+:root[data-theme="light"] #aboutMode .ab-group {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.18) 45%, rgba(255, 255, 255, 0.3));
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08),
+          inset 1px 1px 0 -0.5px rgba(255, 255, 255, 1),
+          inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.7);
+}
+.bookmark-backup-dialog {
+  width: min(400px, calc(100vw - 32px));
+  padding: 20px;
+  border-radius: 24px;
+}
+#bookmarkBackupTitle:focus,
+#bookmarkBackupTitle:focus-visible {
+  outline: none;
+}
+.bookmark-backup-dialog p {
+  margin: 12px 0 0;
+  word-break: keep-all;
+}
+#bookmarkBackupClose {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+#bookmarkBackupClose svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.bookmark-backup-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 20px;
+}
+.bookmark-backup-dialog .bookmark-backup-actions .bm-playlist-btn {
+  width: 100%;
+  height: auto;
+  min-height: 46px;
+  padding: 8px 12px;
+}
+#fantubeMode .ftcard {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015) 45%, rgba(255, 255, 255, 0.035));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22),
+          inset 1px 1px 0 -0.5px rgba(255, 255, 255, 0.55),
+          inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.3);
+}
+:root[data-theme="light"] #fantubeMode .ftcard {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.35) 45%, rgba(255, 255, 255, 0.55));
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08),
+          inset 1px 1px 0 -0.5px rgba(255, 255, 255, 1),
+          inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.7);
+}
+@media (hover: hover) {
+  #fantubeMode .ftcard:hover {
+    border-color: rgba(var(--accent-rgb), 0.45);
+  }
+}
+:root[data-theme="light"] #mobileBottomNav.lg-on,
+:root[data-theme="light"] #scrollTop.lg-on,
+:root[data-theme="light"] .song-nav-outer.lg-on,
+:root[data-theme="light"] #subSidebar.lg-on,
+:root[data-theme="light"] #aboutMode .ab-group,
+:root[data-theme="light"] #fantubeMode .ftcard {
+  border-color: rgba(40, 44, 56, 0.14);
+  box-shadow: 0 10px 28px rgba(40, 44, 56, 0.16),
+          0 1px 3px rgba(40, 44, 56, 0.1),
+          inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 1),
+          inset -1.5px -1.5px 0 -0.5px rgba(255, 255, 255, 0.9),
+          inset 0 -10px 18px -8px rgba(40, 44, 56, 0.13),
+          inset 0 10px 18px -8px rgba(255, 255, 255, 0.95);
+}
 </style>
   
 
@@ -7641,7 +7729,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
       <p class="tagline" id="headerTagline">리센느 영상 모아보기 SCENE-FLIX</p>
     </header>
 
-    <div class="song-nav-outer">
+    <div class="song-nav-outer lg-on lg-nolens">
       <div class="sb-head">
         <button
           class="sb-toggle btn-base"
@@ -7963,7 +8051,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
 
     <div id="subSidebarOverlay"></div>
 
-    <div id="subSidebar">
+    <div id="subSidebar" class="lg-on lg-nolens">
       <div class="sub-sidebar-header">
         <div class="sub-sidebar-label" id="subSidebarLabel">필터</div>
       </div>
@@ -9241,7 +9329,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
     </div>
 
     <dialog id="bookmarkBackupDialog" class="bookmark-backup-dialog" aria-labelledby="bookmarkBackupTitle">
-      <div class="bookmark-backup-heading"><h2 id="bookmarkBackupTitle"></h2><button type="button" class="bm-playlist-btn" data-action="closeDialog" data-value="bookmarkBackupDialog" id="bookmarkBackupClose">×</button></div>
+      <div class="bookmark-backup-heading"><h2 id="bookmarkBackupTitle" tabindex="-1" autofocus></h2><button type="button" class="bm-playlist-btn" data-action="closeDialog" data-value="bookmarkBackupDialog" id="bookmarkBackupClose"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
       <p id="bookmarkBackupHint"></p>
       <div class="bookmark-backup-actions">
         <button type="button" class="bm-playlist-btn" data-action="exportBookmarks" id="bookmarkBackupExport"></button>
@@ -19036,7 +19124,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
   "hyemoves": "달리기혜",
   "kakaomobile": "카카오모빌리티",
   "donghwapharm": "동화약품",
-  "whoknewacardcoulddothis": "카드 한 장에 우정이 흔들리는 줄은 몰랐습니다만?",
+  "whoknewacardcoulddothis": "카.우.몰",
   "choiyena": "내가진짜예나",
   "tuide": "TUIDE",
   "myfirstmama": "MYFIRSTMAMA",
