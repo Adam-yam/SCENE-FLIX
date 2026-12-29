@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T08:01:08.857692+09:00",
+  "updatedAt": "2026-12-29T09:01:19.826609+09:00",
   "platforms": [
     "melon",
     "genie",
@@ -19,16 +19,22 @@
       "chartLabel": "TOP100",
       "sourceKind": "first_party",
       "sourceUpdatedAt": "2026-12-29T08:00:00+09:00",
-      "status": "ok",
+      "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-12-29T08:01:08.857692+09:00",
-      "lastAttemptAt": "2026-12-29T08:01:08.857692+09:00",
-      "reason": null,
+      "lastAttemptAt": "2026-12-29T09:01:19.826609+09:00",
+      "reason": "fetch_failed",
       "method": "primary",
       "attempts": [
         {
           "method": "primary",
-          "ok": true
+          "ok": false,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='m2.melon.com', port=443): Max retries exceeded with url: /m6/chart/ent/songChartList.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='m2.melon.com',"
+        },
+        {
+          "method": "fallback1",
+          "ok": false,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.melon.com', port=443): Max retries exceeded with url: /chart/index.htm (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.melon.com', port=443) at "
         }
       ]
     },
@@ -36,11 +42,11 @@
       "source": "https://app.genie.co.kr/chart/j_RealTimeRankSongList.json?pg=1&pgsize=100",
       "chartLabel": "실시간 TOP200",
       "sourceKind": "first_party",
-      "sourcePeriod": "08:00",
+      "sourcePeriod": "09:00",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-29T08:01:08.857692+09:00",
-      "lastAttemptAt": "2026-12-29T08:01:08.857692+09:00",
+      "lastSuccessAt": "2026-12-29T09:01:19.826609+09:00",
+      "lastAttemptAt": "2026-12-29T09:01:19.826609+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -58,8 +64,8 @@
       "sourcePeriod": "12월 29일 오전 7시 업데이트",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-29T08:01:08.857692+09:00",
-      "lastAttemptAt": "2026-12-29T08:01:08.857692+09:00",
+      "lastSuccessAt": "2026-12-29T09:01:19.826609+09:00",
+      "lastAttemptAt": "2026-12-29T09:01:19.826609+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -74,16 +80,22 @@
       "chartLabel": "실시간 TOP100",
       "sourceKind": "first_party",
       "sourceUpdatedAt": "2026-12-29T08:00:00+09:00",
-      "status": "ok",
+      "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-12-29T08:01:08.857692+09:00",
-      "lastAttemptAt": "2026-12-29T08:01:08.857692+09:00",
-      "reason": null,
+      "lastAttemptAt": "2026-12-29T09:01:19.826609+09:00",
+      "reason": "fetch_failed",
       "method": "primary",
       "attempts": [
         {
           "method": "primary",
-          "ok": true
+          "ok": false,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='m.bugs.co.kr', port=443): Max retries exceeded with url: /api/getChartTrack (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.bugs.co.kr', port=443) at "
+        },
+        {
+          "method": "fallback1",
+          "ok": false,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='music.bugs.co.kr', port=443): Max retries exceeded with url: /chart/track/realtime/total (Caused by ConnectTimeoutError(<HTTPSConnection(host='music.bugs.co.k"
         }
       ]
     },
@@ -91,11 +103,11 @@
       "source": "https://api.music-flo.com/display/v1/browser/chart/1/list?mixYn=N",
       "chartLabel": "24시간 집계 TOP100",
       "sourceKind": "first_party",
-      "sourcePeriod": "24시간 집계 (08시 기준)",
+      "sourcePeriod": "24시간 집계 (09시 기준)",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-29T08:01:08.857692+09:00",
-      "lastAttemptAt": "2026-12-29T08:01:08.857692+09:00",
+      "lastSuccessAt": "2026-12-29T09:01:19.826609+09:00",
+      "lastAttemptAt": "2026-12-29T09:01:19.826609+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -115,7 +127,7 @@
       "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-11-19T20:00:51.945899+09:00",
-      "lastAttemptAt": "2026-12-29T08:01:08.857692+09:00",
+      "lastAttemptAt": "2026-12-29T09:01:19.826609+09:00",
       "reason": "fetch_failed",
       "attempts": [
         {
@@ -150,8 +162,8 @@
       "verification": "not_compared_with_official",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-29T08:01:08.857692+09:00",
-      "lastAttemptAt": "2026-12-29T08:01:08.857692+09:00",
+      "lastSuccessAt": "2026-12-29T09:01:19.826609+09:00",
+      "lastAttemptAt": "2026-12-29T09:01:19.826609+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -165,13 +177,13 @@
       "source": "https://rss.applemarketingtools.com/api/v2/kr/music/most-played/100/songs.json",
       "chartLabel": "한국 인기곡 TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-28T23:01:16+00:00",
-      "sourceRevision": "e3031cd79aef82efaf4d1c39d0a3e8da1f22cfbc1a812be9ebff7c5e93c5b13d",
+      "sourceUpdatedAt": "2026-12-29T00:03:59+00:00",
+      "sourceRevision": "2289e07334948be4afc43aa49b2ef346671df8965d77b37bc952fa2b75e962e5",
       "previousRankBasis": "previous_distinct_successful_snapshot",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-29T08:01:08.857692+09:00",
-      "lastAttemptAt": "2026-12-29T08:01:08.857692+09:00",
+      "lastSuccessAt": "2026-12-29T09:01:19.826609+09:00",
+      "lastAttemptAt": "2026-12-29T09:01:19.826609+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -188,16 +200,17 @@
       "sourceUpdatedAt": "2026-12-27T00:00:00+09:00",
       "sourcePeriod": "2026.12.27",
       "sourceDatePrecision": "date",
-      "status": "ok",
+      "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-12-29T08:01:08.857692+09:00",
-      "lastAttemptAt": "2026-12-29T08:01:08.857692+09:00",
-      "reason": null,
+      "lastAttemptAt": "2026-12-29T09:01:19.826609+09:00",
+      "reason": "fetch_failed",
       "method": "primary",
       "attempts": [
         {
           "method": "primary",
-          "ok": true
+          "ok": false,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.melon.com', port=443): Max retries exceeded with url: /chart/day/index.htm (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.melon.com', port=443)"
         }
       ]
     },
@@ -210,8 +223,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-29T08:01:08.857692+09:00",
-      "lastAttemptAt": "2026-12-29T08:01:08.857692+09:00",
+      "lastSuccessAt": "2026-12-29T09:01:19.826609+09:00",
+      "lastAttemptAt": "2026-12-29T09:01:19.826609+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -228,26 +241,27 @@
       "sourceUpdatedAt": "2026-12-27T00:00:00+09:00",
       "sourcePeriod": "2026.12.27",
       "sourceDatePrecision": "date",
-      "status": "ok",
+      "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-12-29T08:01:08.857692+09:00",
-      "lastAttemptAt": "2026-12-29T08:01:08.857692+09:00",
-      "reason": null,
+      "lastAttemptAt": "2026-12-29T09:01:19.826609+09:00",
+      "reason": "fetch_failed",
       "method": "fallback2",
       "attempts": [
         {
           "method": "primary",
           "ok": false,
-          "error": "HTTPError: 403 Client Error: 403 for url: https://music.bugs.co.kr/chart/track/day/total"
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='music.bugs.co.kr', port=443): Max retries exceeded with url: /chart/track/day/total (Caused by ConnectTimeoutError(<HTTPSConnection(host='music.bugs.co.kr', p"
         },
         {
           "method": "fallback1",
           "ok": false,
-          "error": "HTTPError: 403 Client Error: 403 for url: https://music.bugs.co.kr/chart/track/day/total"
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='music.bugs.co.kr', port=443): Max retries exceeded with url: /chart/track/day/total (Caused by ConnectTimeoutError(<HTTPSConnection(host='music.bugs.co.kr', p"
         },
         {
           "method": "fallback2",
-          "ok": true
+          "ok": false,
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='m.bugs.co.kr', port=443): Max retries exceeded with url: /api/getChartTrack (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.bugs.co.kr', port=443) at "
         }
       ]
     }
@@ -266,7 +280,7 @@
         },
         "genie": {
           "rank": 9,
-          "previousRank": 31,
+          "previousRank": 9,
           "isNew": null,
           "isReentry": false
         },
@@ -283,8 +297,8 @@
           "isReentry": false
         },
         "flo": {
-          "rank": 16,
-          "previousRank": 28,
+          "rank": 15,
+          "previousRank": 16,
           "isNew": false,
           "isReentry": false
         },
@@ -302,7 +316,7 @@
         },
         "apple_music": {
           "rank": 8,
-          "previousRank": 7,
+          "previousRank": 8,
           "isNew": false,
           "isReentry": false
         },
@@ -338,8 +352,8 @@
           "isReentry": false
         },
         "genie": {
-          "rank": 29,
-          "previousRank": 52,
+          "rank": 30,
+          "previousRank": 29,
           "isNew": null,
           "isReentry": false
         },
@@ -356,8 +370,8 @@
           "isReentry": false
         },
         "flo": {
-          "rank": 51,
-          "previousRank": 50,
+          "rank": 52,
+          "previousRank": 51,
           "isNew": false,
           "isReentry": false
         },
@@ -374,8 +388,8 @@
           "isReentry": false
         },
         "apple_music": {
-          "rank": 68,
-          "previousRank": 67,
+          "rank": 71,
+          "previousRank": 68,
           "isNew": false,
           "isReentry": false
         },
@@ -412,7 +426,7 @@
         },
         "genie": {
           "rank": 8,
-          "previousRank": 12,
+          "previousRank": 8,
           "isNew": null,
           "isReentry": false
         },
@@ -423,7 +437,7 @@
           "isReentry": false
         },
         "flo": {
-          "rank": 30,
+          "rank": 17,
           "previousRank": 30,
           "isNew": false,
           "isReentry": false
@@ -442,7 +456,7 @@
         },
         "apple_music": {
           "rank": 15,
-          "previousRank": 14,
+          "previousRank": 15,
           "isNew": false,
           "isReentry": false
         },
@@ -478,8 +492,8 @@
           "isReentry": false
         },
         "genie": {
-          "rank": 30,
-          "previousRank": 49,
+          "rank": 24,
+          "previousRank": 30,
           "isNew": null,
           "isReentry": false
         },
@@ -545,8 +559,8 @@
           "isReentry": false
         },
         "genie": {
-          "rank": 63,
-          "previousRank": 75,
+          "rank": 45,
+          "previousRank": 63,
           "isNew": null,
           "isReentry": false
         },
@@ -564,7 +578,7 @@
         },
         "flo": {
           "rank": 55,
-          "previousRank": 54,
+          "previousRank": 55,
           "isNew": false,
           "isReentry": false
         },
@@ -607,7 +621,7 @@
         },
         "genie": {
           "rank": 181,
-          "previousRank": 190,
+          "previousRank": 181,
           "isNew": null,
           "isReentry": false
         },
