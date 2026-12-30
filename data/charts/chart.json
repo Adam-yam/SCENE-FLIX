@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T02:01:19.345668+09:00",
+  "updatedAt": "2026-12-31T03:01:07.398549+09:00",
   "platforms": [
     "melon",
     "genie",
@@ -18,23 +18,17 @@
       "source": "https://m2.melon.com/m6/chart/ent/songChartList.json",
       "chartLabel": "TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-31T01:00:00+09:00",
-      "status": "stale",
+      "sourceUpdatedAt": "2026-12-31T03:00:00+09:00",
+      "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T01:01:04.949838+09:00",
-      "lastAttemptAt": "2026-12-31T02:01:19.345668+09:00",
-      "reason": "fetch_failed",
+      "lastSuccessAt": "2026-12-31T03:01:07.398549+09:00",
+      "lastAttemptAt": "2026-12-31T03:01:07.398549+09:00",
+      "reason": null,
       "method": "primary",
       "attempts": [
         {
           "method": "primary",
-          "ok": false,
-          "error": "ConnectTimeout: HTTPSConnectionPool(host='m2.melon.com', port=443): Max retries exceeded with url: /m6/chart/ent/songChartList.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='m2.melon.com',"
-        },
-        {
-          "method": "fallback1",
-          "ok": false,
-          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.melon.com', port=443): Max retries exceeded with url: /chart/index.htm (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.melon.com', port=443) at "
+          "ok": true
         }
       ]
     },
@@ -42,11 +36,11 @@
       "source": "https://app.genie.co.kr/chart/j_RealTimeRankSongList.json?pg=1&pgsize=100",
       "chartLabel": "실시간 TOP200",
       "sourceKind": "first_party",
-      "sourcePeriod": "02:00",
+      "sourcePeriod": "03:00",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-31T02:01:19.345668+09:00",
-      "lastAttemptAt": "2026-12-31T02:01:19.345668+09:00",
+      "lastSuccessAt": "2026-12-31T03:01:07.398549+09:00",
+      "lastAttemptAt": "2026-12-31T03:01:07.398549+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -64,8 +58,8 @@
       "sourcePeriod": "12월 29일 오전 7시 업데이트",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T02:01:19.345668+09:00",
-      "lastAttemptAt": "2026-12-31T02:01:19.345668+09:00",
+      "lastSuccessAt": "2026-12-31T03:01:07.398549+09:00",
+      "lastAttemptAt": "2026-12-31T03:01:07.398549+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -82,8 +76,8 @@
       "sourceUpdatedAt": "2026-12-31T01:00:00+09:00",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T02:01:19.345668+09:00",
-      "lastAttemptAt": "2026-12-31T02:01:19.345668+09:00",
+      "lastSuccessAt": "2026-12-31T03:01:07.398549+09:00",
+      "lastAttemptAt": "2026-12-31T03:01:07.398549+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -97,11 +91,11 @@
       "source": "https://api.music-flo.com/display/v1/browser/chart/1/list?mixYn=N",
       "chartLabel": "24시간 집계 TOP100",
       "sourceKind": "first_party",
-      "sourcePeriod": "24시간 집계 (02시 기준)",
+      "sourcePeriod": "24시간 집계 (03시 기준)",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-31T02:01:19.345668+09:00",
-      "lastAttemptAt": "2026-12-31T02:01:19.345668+09:00",
+      "lastSuccessAt": "2026-12-31T03:01:07.398549+09:00",
+      "lastAttemptAt": "2026-12-31T03:01:07.398549+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -121,7 +115,7 @@
       "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-11-19T20:00:51.945899+09:00",
-      "lastAttemptAt": "2026-12-31T02:01:19.345668+09:00",
+      "lastAttemptAt": "2026-12-31T03:01:07.398549+09:00",
       "reason": "fetch_failed",
       "attempts": [
         {
@@ -156,8 +150,8 @@
       "verification": "not_compared_with_official",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T02:01:19.345668+09:00",
-      "lastAttemptAt": "2026-12-31T02:01:19.345668+09:00",
+      "lastSuccessAt": "2026-12-31T03:01:07.398549+09:00",
+      "lastAttemptAt": "2026-12-31T03:01:07.398549+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -171,13 +165,13 @@
       "source": "https://rss.applemarketingtools.com/api/v2/kr/music/most-played/100/songs.json",
       "chartLabel": "한국 인기곡 TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-30T17:02:41+00:00",
+      "sourceUpdatedAt": "2026-12-30T18:01:14+00:00",
       "sourceRevision": "2a937978e2507a182ae5fa72e43937920cdad509f171358be00fdb22ffa4e80d",
       "previousRankBasis": "previous_distinct_successful_snapshot",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T02:01:19.345668+09:00",
-      "lastAttemptAt": "2026-12-31T02:01:19.345668+09:00",
+      "lastSuccessAt": "2026-12-31T03:01:07.398549+09:00",
+      "lastAttemptAt": "2026-12-31T03:01:07.398549+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -194,17 +188,16 @@
       "sourceUpdatedAt": "2026-12-29T00:00:00+09:00",
       "sourcePeriod": "2026.12.29",
       "sourceDatePrecision": "date",
-      "status": "stale",
+      "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T01:01:04.949838+09:00",
-      "lastAttemptAt": "2026-12-31T02:01:19.345668+09:00",
-      "reason": "fetch_failed",
+      "lastSuccessAt": "2026-12-31T03:01:07.398549+09:00",
+      "lastAttemptAt": "2026-12-31T03:01:07.398549+09:00",
+      "reason": null,
       "method": "primary",
       "attempts": [
         {
           "method": "primary",
-          "ok": false,
-          "error": "ConnectTimeout: HTTPSConnectionPool(host='www.melon.com', port=443): Max retries exceeded with url: /chart/day/index.htm (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.melon.com', port=443)"
+          "ok": true
         }
       ]
     },
@@ -217,8 +210,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T02:01:19.345668+09:00",
-      "lastAttemptAt": "2026-12-31T02:01:19.345668+09:00",
+      "lastSuccessAt": "2026-12-31T03:01:07.398549+09:00",
+      "lastAttemptAt": "2026-12-31T03:01:07.398549+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -237,8 +230,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T02:01:19.345668+09:00",
-      "lastAttemptAt": "2026-12-31T02:01:19.345668+09:00",
+      "lastSuccessAt": "2026-12-31T03:01:07.398549+09:00",
+      "lastAttemptAt": "2026-12-31T03:01:07.398549+09:00",
       "reason": null,
       "method": "fallback2",
       "attempts": [
@@ -290,8 +283,8 @@
           "isReentry": false
         },
         "flo": {
-          "rank": 12,
-          "previousRank": 11,
+          "rank": 14,
+          "previousRank": 12,
           "isNew": false,
           "isReentry": false
         },
@@ -334,12 +327,85 @@
       }
     },
     {
+      "songName": "Pretty Girl",
+      "artistName": "RESCENE (리센느)",
+      "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/137/88/545/13788545_20260707111659_500.jpg?3ef0f9e6af1ea09e3f919c7cb69065ed/melon/resize/144/optimize/90",
+      "ranks": {
+        "melon": {
+          "rank": 20,
+          "previousRank": 20,
+          "isNew": false,
+          "isReentry": false
+        },
+        "genie": {
+          "rank": 61,
+          "previousRank": 48,
+          "isNew": null,
+          "isReentry": false
+        },
+        "vibe": {
+          "rank": 14,
+          "previousRank": 24,
+          "isNew": false,
+          "isReentry": false
+        },
+        "bugs": {
+          "rank": 60,
+          "previousRank": 58,
+          "isNew": false,
+          "isReentry": false
+        },
+        "flo": {
+          "rank": 56,
+          "previousRank": 49,
+          "isNew": false,
+          "isReentry": false
+        },
+        "youtube_music": {
+          "rank": 16,
+          "previousRank": 15,
+          "isNew": false,
+          "isReentry": false
+        },
+        "spotify": {
+          "rank": 35,
+          "previousRank": 34,
+          "isNew": false,
+          "isReentry": false
+        },
+        "apple_music": {
+          "rank": 97,
+          "previousRank": 97,
+          "isNew": false,
+          "isReentry": false
+        },
+        "melon_daily": {
+          "rank": 19,
+          "previousRank": 20,
+          "isNew": false,
+          "isReentry": false
+        },
+        "genie_daily": {
+          "rank": 22,
+          "previousRank": 21,
+          "isNew": false,
+          "isReentry": false
+        },
+        "bugs_daily": {
+          "rank": 53,
+          "previousRank": 57,
+          "isNew": false,
+          "isReentry": false
+        }
+      }
+    },
+    {
       "songName": "Deja Vu",
       "artistName": "RESCENE (리센느)",
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/118/75/116/11875116_20250701165641_500.jpg?86da3088c776a346e926b1b4052f227c/melon/resize/144/optimize/90",
       "ranks": {
         "melon": {
-          "rank": 14,
+          "rank": 15,
           "previousRank": 14,
           "isNew": false,
           "isReentry": false
@@ -407,79 +473,6 @@
       }
     },
     {
-      "songName": "Pretty Girl",
-      "artistName": "RESCENE (리센느)",
-      "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/137/88/545/13788545_20260707111659_500.jpg?3ef0f9e6af1ea09e3f919c7cb69065ed/melon/resize/144/optimize/90",
-      "ranks": {
-        "melon": {
-          "rank": 20,
-          "previousRank": 20,
-          "isNew": false,
-          "isReentry": false
-        },
-        "genie": {
-          "rank": 61,
-          "previousRank": 48,
-          "isNew": null,
-          "isReentry": false
-        },
-        "vibe": {
-          "rank": 14,
-          "previousRank": 24,
-          "isNew": false,
-          "isReentry": false
-        },
-        "bugs": {
-          "rank": 60,
-          "previousRank": 58,
-          "isNew": false,
-          "isReentry": false
-        },
-        "flo": {
-          "rank": 49,
-          "previousRank": 49,
-          "isNew": false,
-          "isReentry": false
-        },
-        "youtube_music": {
-          "rank": 16,
-          "previousRank": 15,
-          "isNew": false,
-          "isReentry": false
-        },
-        "spotify": {
-          "rank": 35,
-          "previousRank": 34,
-          "isNew": false,
-          "isReentry": false
-        },
-        "apple_music": {
-          "rank": 97,
-          "previousRank": 97,
-          "isNew": false,
-          "isReentry": false
-        },
-        "melon_daily": {
-          "rank": 19,
-          "previousRank": 20,
-          "isNew": false,
-          "isReentry": false
-        },
-        "genie_daily": {
-          "rank": 22,
-          "previousRank": 21,
-          "isNew": false,
-          "isReentry": false
-        },
-        "bugs_daily": {
-          "rank": 53,
-          "previousRank": 57,
-          "isNew": false,
-          "isReentry": false
-        }
-      }
-    },
-    {
       "songName": "LOVE ATTACK",
       "artistName": "RESCENE (리센느)",
       "albumImageUrl": "https://cdnimg.melon.co.kr/cm2/album/images/115/75/849/11575849_20240826152240_500.jpg?da43be78cb2cc67e9ee423c739bc09b6/melon/resize/144/optimize/90",
@@ -504,7 +497,7 @@
         },
         "flo": {
           "rank": 15,
-          "previousRank": 14,
+          "previousRank": 15,
           "isNew": false,
           "isReentry": false
         },
@@ -576,7 +569,7 @@
           "isReentry": false
         },
         "flo": {
-          "rank": 48,
+          "rank": 55,
           "previousRank": 48,
           "isNew": false,
           "isReentry": false
