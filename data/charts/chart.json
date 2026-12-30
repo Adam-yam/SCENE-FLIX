@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T05:01:05.629232+09:00",
+  "updatedAt": "2026-12-31T06:01:02.233572+09:00",
   "platforms": [
     "melon",
     "genie",
@@ -18,11 +18,11 @@
       "source": "https://m2.melon.com/m6/chart/ent/songChartList.json",
       "chartLabel": "TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-31T05:00:00+09:00",
+      "sourceUpdatedAt": "2026-12-31T06:00:00+09:00",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T05:01:05.629232+09:00",
-      "lastAttemptAt": "2026-12-31T05:01:05.629232+09:00",
+      "lastSuccessAt": "2026-12-31T06:01:02.233572+09:00",
+      "lastAttemptAt": "2026-12-31T06:01:02.233572+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -36,11 +36,11 @@
       "source": "https://app.genie.co.kr/chart/j_RealTimeRankSongList.json?pg=1&pgsize=100",
       "chartLabel": "실시간 TOP200",
       "sourceKind": "first_party",
-      "sourcePeriod": "05:00",
+      "sourcePeriod": "06:00",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-31T05:01:05.629232+09:00",
-      "lastAttemptAt": "2026-12-31T05:01:05.629232+09:00",
+      "lastSuccessAt": "2026-12-31T06:01:02.233572+09:00",
+      "lastAttemptAt": "2026-12-31T06:01:02.233572+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -58,8 +58,8 @@
       "sourcePeriod": "12월 29일 오전 7시 업데이트",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T05:01:05.629232+09:00",
-      "lastAttemptAt": "2026-12-31T05:01:05.629232+09:00",
+      "lastSuccessAt": "2026-12-31T06:01:02.233572+09:00",
+      "lastAttemptAt": "2026-12-31T06:01:02.233572+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -76,8 +76,8 @@
       "sourceUpdatedAt": "2026-12-31T01:00:00+09:00",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T05:01:05.629232+09:00",
-      "lastAttemptAt": "2026-12-31T05:01:05.629232+09:00",
+      "lastSuccessAt": "2026-12-31T06:01:02.233572+09:00",
+      "lastAttemptAt": "2026-12-31T06:01:02.233572+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -91,11 +91,11 @@
       "source": "https://api.music-flo.com/display/v1/browser/chart/1/list?mixYn=N",
       "chartLabel": "24시간 집계 TOP100",
       "sourceKind": "first_party",
-      "sourcePeriod": "24시간 집계 (05시 기준)",
+      "sourcePeriod": "24시간 집계 (06시 기준)",
       "status": "ok",
       "freshness": "unknown",
-      "lastSuccessAt": "2026-12-31T05:01:05.629232+09:00",
-      "lastAttemptAt": "2026-12-31T05:01:05.629232+09:00",
+      "lastSuccessAt": "2026-12-31T06:01:02.233572+09:00",
+      "lastAttemptAt": "2026-12-31T06:01:02.233572+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -115,7 +115,7 @@
       "status": "stale",
       "freshness": "current",
       "lastSuccessAt": "2026-11-19T20:00:51.945899+09:00",
-      "lastAttemptAt": "2026-12-31T05:01:05.629232+09:00",
+      "lastAttemptAt": "2026-12-31T06:01:02.233572+09:00",
       "reason": "fetch_failed",
       "attempts": [
         {
@@ -144,14 +144,14 @@
       "source": "https://kworb.net/spotify/country/kr_daily.html",
       "chartLabel": "한국 일간 TOP200",
       "sourceKind": "third_party",
-      "sourceUpdatedAt": "2026-12-28T00:00:00+00:00",
-      "sourcePeriod": "2026/12/28",
+      "sourceUpdatedAt": "2026-12-29T00:00:00+00:00",
+      "sourcePeriod": "2026/12/29",
       "sourceDatePrecision": "date",
       "verification": "not_compared_with_official",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T05:01:05.629232+09:00",
-      "lastAttemptAt": "2026-12-31T05:01:05.629232+09:00",
+      "lastSuccessAt": "2026-12-31T06:01:02.233572+09:00",
+      "lastAttemptAt": "2026-12-31T06:01:02.233572+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -165,13 +165,13 @@
       "source": "https://rss.applemarketingtools.com/api/v2/kr/music/most-played/100/songs.json",
       "chartLabel": "한국 인기곡 TOP100",
       "sourceKind": "first_party",
-      "sourceUpdatedAt": "2026-12-30T20:01:15+00:00",
+      "sourceUpdatedAt": "2026-12-30T21:01:10+00:00",
       "sourceRevision": "0d26742dfe65f40f5d0471ab67e7fdac32230ddc0f04b571884331ecc16867d6",
       "previousRankBasis": "previous_distinct_successful_snapshot",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T05:01:05.629232+09:00",
-      "lastAttemptAt": "2026-12-31T05:01:05.629232+09:00",
+      "lastSuccessAt": "2026-12-31T06:01:02.233572+09:00",
+      "lastAttemptAt": "2026-12-31T06:01:02.233572+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -190,8 +190,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T05:01:05.629232+09:00",
-      "lastAttemptAt": "2026-12-31T05:01:05.629232+09:00",
+      "lastSuccessAt": "2026-12-31T06:01:02.233572+09:00",
+      "lastAttemptAt": "2026-12-31T06:01:02.233572+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -210,8 +210,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T05:01:05.629232+09:00",
-      "lastAttemptAt": "2026-12-31T05:01:05.629232+09:00",
+      "lastSuccessAt": "2026-12-31T06:01:02.233572+09:00",
+      "lastAttemptAt": "2026-12-31T06:01:02.233572+09:00",
       "reason": null,
       "method": "primary",
       "attempts": [
@@ -230,8 +230,8 @@
       "sourceDatePrecision": "date",
       "status": "ok",
       "freshness": "current",
-      "lastSuccessAt": "2026-12-31T05:01:05.629232+09:00",
-      "lastAttemptAt": "2026-12-31T05:01:05.629232+09:00",
+      "lastSuccessAt": "2026-12-31T06:01:02.233572+09:00",
+      "lastAttemptAt": "2026-12-31T06:01:02.233572+09:00",
       "reason": null,
       "method": "fallback2",
       "attempts": [
@@ -283,7 +283,7 @@
           "isReentry": false
         },
         "flo": {
-          "rank": 14,
+          "rank": 15,
           "previousRank": 14,
           "isNew": false,
           "isReentry": false
@@ -295,7 +295,7 @@
           "isReentry": false
         },
         "spotify": {
-          "rank": 8,
+          "rank": 9,
           "previousRank": 8,
           "isNew": false,
           "isReentry": false
@@ -368,8 +368,8 @@
           "isReentry": false
         },
         "spotify": {
-          "rank": 35,
-          "previousRank": 34,
+          "rank": 28,
+          "previousRank": 35,
           "isNew": false,
           "isReentry": false
         },
@@ -441,8 +441,8 @@
           "isReentry": false
         },
         "spotify": {
-          "rank": 27,
-          "previousRank": 36,
+          "rank": 32,
+          "previousRank": 27,
           "isNew": false,
           "isReentry": false
         },
@@ -496,7 +496,7 @@
           "isReentry": false
         },
         "flo": {
-          "rank": 16,
+          "rank": 17,
           "previousRank": 16,
           "isNew": false,
           "isReentry": false
@@ -508,8 +508,8 @@
           "isReentry": false
         },
         "spotify": {
-          "rank": 10,
-          "previousRank": 9,
+          "rank": 8,
+          "previousRank": 10,
           "isNew": false,
           "isReentry": false
         },
@@ -624,8 +624,8 @@
           "isReentry": false
         },
         "spotify": {
-          "rank": 177,
-          "previousRank": 173,
+          "rank": 152,
+          "previousRank": 177,
           "isNew": false,
           "isReentry": false
         },
@@ -667,8 +667,8 @@
           "isReentry": false
         },
         "spotify": {
-          "rank": 101,
-          "previousRank": 134,
+          "rank": 116,
+          "previousRank": 101,
           "isNew": false,
           "isReentry": false
         },
@@ -698,8 +698,8 @@
           "isReentry": false
         },
         "spotify": {
-          "rank": 22,
-          "previousRank": 27,
+          "rank": 21,
+          "previousRank": 22,
           "isNew": false,
           "isReentry": false
         }
