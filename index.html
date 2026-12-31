@@ -85,98 +85,7 @@
         if (localStorage.getItem("rescene-sidebar") === "collapsed")
           document.documentElement.setAttribute("data-sb", "collapsed");
       } catch (e) {}
-document.addEventListener("DOMContentLoaded", () => {
-  if (!window.ResizeObserver) return;
-  const lens = /Chrome\/\d/.test(navigator.userAgent);
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("width", "0");
-  svg.setAttribute("height", "0");
-  svg.setAttribute("aria-hidden", "true");
-  svg.style.position = "absolute";
-  document.body.append(svg);
-  const createFilter = (id, scale) => {
-    const channels = [
-      ["r", 1.1, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"],
-      ["g", 1, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"],
-      ["b", 0.9, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"],
-    ];
-    svg.insertAdjacentHTML(
-      "beforeend",
-      `<filter id="${id}" x="0" y="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-        <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
-        ${channels
-          .map(
-            ([name, ratio, matrix]) =>
-              `<feDisplacementMap in="SourceGraphic" in2="map" scale="${Math.round(scale * ratio)}" xChannelSelector="R" yChannelSelector="G" /><feColorMatrix values="${matrix}" result="${name}" />`,
-          )
-          .join("")}
-        <feBlend in="r" in2="g" mode="screen" result="rg" />
-        <feBlend in="rg" in2="b" mode="screen" />
-      </filter>`,
-    );
-    return svg.lastElementChild;
-  };
-  const attach = (nav, filterId, scale = 48) => {
-  if (!nav) return;
-  const filter = createFilter(filterId, scale);
-  const image = filter.querySelector("feImage");
-  const canvas = document.createElement("canvas");
-  const draw = () => {
-    nav.classList.add("lg-on");
-    nav.classList.toggle("lg-nolens", !lens);
-    if (!lens) return;
-    const w = nav.offsetWidth;
-    const h = nav.offsetHeight;
-    if (!w || !h) return;
-    const radius = Math.min(parseFloat(getComputedStyle(nav).borderTopLeftRadius) || 0, w / 2, h / 2);
-    const bezel = Math.min(24, Math.min(w, h) * 0.4);
-    canvas.width = w;
-    canvas.height = h;
-    const context = canvas.getContext("2d");
-    const map = context.createImageData(w, h);
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const px = x + 0.5 - w / 2;
-        const py = y + 0.5 - h / 2;
-        const qx = Math.abs(px) - (w / 2 - radius);
-        const qy = Math.abs(py) - (h / 2 - radius);
-        const corner = Math.hypot(Math.max(qx, 0), Math.max(qy, 0));
-        const depth = radius - corner - Math.min(Math.max(qx, qy), 0);
-        const power = Math.max(0, 1 - Math.max(depth, 0) / bezel) ** 2;
-        let nx = 0;
-        let ny = 0;
-        if (corner > 0) {
-          nx = (Math.max(qx, 0) / corner) * Math.sign(px);
-          ny = (Math.max(qy, 0) / corner) * Math.sign(py);
-        } else if (qx > qy) {
-          nx = Math.sign(px);
-        } else {
-          ny = Math.sign(py);
-        }
-        const i = (y * w + x) * 4;
-        map.data[i] = 128 - nx * power * 127;
-        map.data[i + 1] = 128 - ny * power * 127;
-        map.data[i + 2] = 128;
-        map.data[i + 3] = 255;
-      }
-    }
-    context.putImageData(map, 0, 0);
-    for (const node of [filter, image]) {
-      node.setAttribute("width", w);
-      node.setAttribute("height", h);
-    }
-    image.setAttribute("href", canvas.toDataURL());
-  };
-  let timer;
-  new ResizeObserver(() => {
-    clearTimeout(timer);
-    timer = setTimeout(draw, 120);
-  }).observe(nav);
-  };
-  attach(document.getElementById("mobileBottomNav"), "navLiquidGlass");
-  attach(document.getElementById("scrollTop"), "topLiquidGlass", 32);
-});
+
     </script>
     <style id="scene-design-styles">
 .data-state {
@@ -6956,61 +6865,6 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; } }
 @media (max-width: 700px) {
-  #mobileBottomNav.lg-on,
-  #scrollTop.lg-on {
-    --lg-content: #fff;
-    --lg-muted: rgba(255, 255, 255, 0.88);
-    --lg-pill: rgba(255, 255, 255, 0.14);
-    background: rgba(18, 18, 18, 0.28);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18),
-            inset 1px 1px 0 -0.5px rgba(255, 255, 255, 0.55),
-            inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.3);
-  }
-  :root[data-theme="light"] #mobileBottomNav.lg-on,
-  :root[data-theme="light"] #scrollTop.lg-on {
-    --lg-content: #000;
-    --lg-muted: rgba(0, 0, 0, 0.82);
-    --lg-pill: rgba(0, 0, 0, 0.09);
-    background: rgba(250, 250, 250, 0.42);
-    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
-  }
-  #mobileBottomNav.lg-on {
-    border-radius: 999px;
-    -webkit-backdrop-filter: url(#navLiquidGlass) blur(8px) saturate(1.5);
-    backdrop-filter: url(#navLiquidGlass) blur(8px) saturate(1.5);
-  }
-  #scrollTop.lg-on {
-    width: 40px;
-    height: 40px;
-    right: calc(16px + var(--safe-right));
-    bottom: calc(90px + var(--safe-bottom));
-    border-radius: 999px;
-    color: var(--lg-content);
-    -webkit-backdrop-filter: url(#topLiquidGlass) blur(8px) saturate(1.5);
-    backdrop-filter: url(#topLiquidGlass) blur(8px) saturate(1.5);
-  }
-  #scrollTop.lg-on::before {
-    display: none;
-  }
-  #scrollTop.lg-on:active {
-    background-color: var(--lg-pill);
-  }
-  #mobileBottomNav.lg-on .mob-nav-btn {
-    color: var(--lg-muted);
-  }
-  #mobileBottomNav.lg-on .mob-nav-btn.active,
-  #mobileBottomNav.lg-on .mob-nav-btn.active svg {
-    color: var(--lg-content);
-  }
-  #mobileBottomNav.lg-on .mob-nav-btn.active svg {
-    stroke: var(--lg-content);
-  }
-  #mobileBottomNav.lg-on #navIndicator {
-    background: var(--lg-pill);
-    border-radius: 999px;
-  }
   #searchBar .search-input-wrap {
     height: 34px;
     box-sizing: border-box;
@@ -7020,67 +6874,6 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
     height: 100%;
     padding-top: 0;
     padding-bottom: 0;
-  }
-}
-@media (min-width: 701px) {
-  .song-nav-outer.lg-on,
-  #subSidebar.lg-on {
-    --lg-content: #fff;
-    --lg-muted: rgba(255, 255, 255, 0.88);
-    --lg-pill: rgba(255, 255, 255, 0.14);
-    background: rgba(18, 18, 18, 0.28);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18),
-            inset 1px 1px 0 -0.5px rgba(255, 255, 255, 0.55),
-            inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.3);
-  }
-  :root[data-theme="light"] .song-nav-outer.lg-on,
-  :root[data-theme="light"] #subSidebar.lg-on {
-    --lg-content: #000;
-    --lg-muted: rgba(0, 0, 0, 0.82);
-    --lg-pill: rgba(0, 0, 0, 0.09);
-    background: rgba(250, 250, 250, 0.42);
-    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
-  }
-  .song-nav-outer.lg-on {
-    -webkit-backdrop-filter: url(#sideLiquidGlass) blur(8px) saturate(1.5);
-    backdrop-filter: url(#sideLiquidGlass) blur(8px) saturate(1.5);
-  }
-  #subSidebar.lg-on {
-    -webkit-backdrop-filter: url(#subLiquidGlass) blur(12px) saturate(1.5);
-    backdrop-filter: url(#subLiquidGlass) blur(12px) saturate(1.5);
-  }
-  .song-nav-outer.lg-on .section-tab,
-  #subSidebar.lg-on .song-tab {
-    border-radius: 999px;
-    color: var(--lg-muted);
-  }
-  .song-nav-outer.lg-on .section-tab.active,
-  .song-nav-outer.lg-on .section-tab.active svg,
-  #subSidebar.lg-on .song-tab.active {
-    color: var(--lg-content);
-  }
-  .song-nav-outer.lg-on .section-tab.active,
-  #subSidebar.lg-on .song-tab.active {
-    background: var(--lg-pill);
-  }
-}
-@media (max-width: 700px) {
-  #mobileBottomNav.lg-on.lg-nolens,
-  #scrollTop.lg-on.lg-nolens {
-    -webkit-backdrop-filter: blur(8px) saturate(1.5);
-    backdrop-filter: blur(8px) saturate(1.5);
-  }
-}
-@media (min-width: 701px) {
-  .song-nav-outer.lg-on.lg-nolens {
-    -webkit-backdrop-filter: blur(8px) saturate(1.5);
-    backdrop-filter: blur(8px) saturate(1.5);
-  }
-  #subSidebar.lg-on.lg-nolens {
-    -webkit-backdrop-filter: blur(12px) saturate(1.5);
-    backdrop-filter: blur(12px) saturate(1.5);
   }
 }
 #aboutMode .ab-group {
@@ -7159,10 +6952,6 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
     border-color: rgba(var(--accent-rgb), 0.45);
   }
 }
-:root[data-theme="light"] #mobileBottomNav.lg-on,
-:root[data-theme="light"] #scrollTop.lg-on,
-:root[data-theme="light"] .song-nav-outer.lg-on,
-:root[data-theme="light"] #subSidebar.lg-on,
 :root[data-theme="light"] #aboutMode .ab-group,
 :root[data-theme="light"] #fantubeMode .ftcard {
   border-color: rgba(40, 44, 56, 0.14);
@@ -7172,6 +6961,318 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
           inset -1.5px -1.5px 0 -0.5px rgba(255, 255, 255, 0.9),
           inset 0 -10px 18px -8px rgba(40, 44, 56, 0.13),
           inset 0 10px 18px -8px rgba(255, 255, 255, 0.95);
+}
+
+:root {
+  --nm-bg: rgba(40, 42, 50, 0.3);
+  --nm-line: rgba(255, 255, 255, 0.07);
+  --nm-on: rgba(var(--accent-rgb), 0.16);
+  --nm-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+:root[data-theme="light"] {
+  --nm-bg: rgba(255, 255, 255, 0.34);
+  --nm-dim: 1.04;
+  --nm-line: rgba(20, 24, 36, 0.08);
+  --nm-on: rgba(var(--accent-rgb), 0.12);
+  --nm-shadow: 0 8px 28px rgba(30, 36, 56, 0.1);
+}
+@media (min-width: 701px) {
+  .song-nav-outer,
+  #subSidebar {
+    border: 1px solid var(--nm-line);
+    border-radius: 18px;
+    background: var(--nm-bg);
+    -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(var(--nm-dim, 0.8));
+    backdrop-filter: blur(10px) saturate(180%) brightness(var(--nm-dim, 0.8));
+    box-shadow: var(--nm-shadow);
+  }
+  .sb-head {
+    padding-top: 8px;
+  }
+  .section-nav {
+    padding: 4px 8px 8px;
+  }
+  .section-tab {
+    min-height: 36px;
+    padding: 7px 12px;
+    border-radius: 10px;
+  }
+  .section-tab.active,
+  #subSidebar .song-tab.active {
+    background: var(--nm-on);
+    box-shadow: none;
+    color: var(--text);
+  }
+  #subSidebar .song-tab {
+    border-radius: 10px;
+    letter-spacing: -0.01em;
+  }
+  #subSidebar .song-tab.active .cnt {
+    background: var(--nm-on);
+  }
+}
+@media (max-width: 700px) {
+  #mobileBottomNav {
+    height: 62px;
+    border: 1px solid var(--nm-line);
+    border-radius: 22px;
+    background: var(--nm-bg);
+    -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(var(--nm-dim, 0.8));
+    backdrop-filter: blur(10px) saturate(180%) brightness(var(--nm-dim, 0.8));
+    box-shadow: var(--nm-shadow);
+  }
+  #navIndicator {
+    border-radius: 16px;
+    background: var(--nm-on);
+    box-shadow: none;
+  }
+  .mob-nav-btn {
+    border-radius: 16px;
+  }
+  #scrollTop {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--nm-line);
+    border-radius: 14px;
+    background: var(--nm-bg);
+    -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(var(--nm-dim, 0.8));
+    backdrop-filter: blur(10px) saturate(180%) brightness(var(--nm-dim, 0.8));
+    box-shadow: var(--nm-shadow);
+  }
+  #scrollTop:hover {
+    background: var(--nm-bg);
+  }
+  #scrollTop::before {
+    display: none;
+  }
+}
+@media (min-width: 701px) {
+  body::before {
+    background: radial-gradient(320px 420px at 30px 40%, rgba(var(--accent-rgb), 0.42), transparent 72%),
+            radial-gradient(340px 360px at 170px 94%, rgba(168, 85, 247, 0.3), transparent 72%),
+            radial-gradient(58% 46% at 12% -4%, var(--amb-1), transparent 72%),
+            radial-gradient(46% 40% at 92% 6%, var(--amb-2), transparent 72%),
+            radial-gradient(60% 46% at 64% 108%, var(--amb-3), transparent 72%);
+  }
+}
+.song-nav-outer,
+#subSidebar,
+#mobileBottomNav {
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 74%, rgba(255, 255, 255, 0.05));
+}
+@media (min-width: 701px) {
+  .song-nav-outer,
+  #subSidebar {
+    box-shadow: var(--nm-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+}
+@media (max-width: 700px) {
+  #mobileBottomNav {
+    box-shadow: var(--nm-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+}
+#fantubeMode .ftcard {
+  position: relative;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025) 45%, rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+#fantubeMode .ftcard-avatar {
+  width: 52px;
+  height: 52px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+#fantubeMode .ftcard-info {
+  flex: 1;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+}
+#fantubeMode .ftcard-name {
+  font-size: 0.95rem;
+  letter-spacing: -0.015em;
+}
+#fantubeMode .ftcard-handle,
+#fantubeMode .ftcard-subtitle {
+  font-size: 0.74rem;
+}
+#fantubeMode .ftcard-tags {
+  justify-content: flex-start;
+  margin-top: auto;
+  padding-top: 12px;
+}
+#fantubeMode .ftcard-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--text);
+  font-size: 0.66rem;
+  font-weight: 500;
+}
+#fantubeMode .ftcard-visit {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+}
+#fantubeMode .ftcard-visit span {
+  display: none;
+}
+:root[data-theme="light"] #fantubeMode .ftcard {
+  border-color: rgba(20, 24, 36, 0.08);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5));
+  box-shadow: 0 4px 18px rgba(30, 36, 56, 0.07), inset 0 1px 0 #fff;
+}
+:root[data-theme="light"] #fantubeMode .ftcard-avatar {
+  box-shadow: 0 0 0 1px rgba(20, 24, 36, 0.08);
+}
+@media (hover: hover) {
+  #fantubeMode .ftcard:hover {
+    border-color: rgba(var(--accent-rgb), 0.45);
+  }
+  #fantubeMode .ftcard:hover .ftcard-visit {
+    background: var(--accent);
+    color: #fff;
+  }
+}
+#fantubeMode .ftcard {
+  overflow: hidden;
+  isolation: isolate;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 166px;
+}
+.ftcard-bg {
+  position: absolute;
+  inset: -30px;
+  z-index: -1;
+  width: calc(100% + 60px);
+  height: calc(100% + 60px);
+  object-fit: cover;
+  filter: blur(28px) saturate(1.6);
+  opacity: 0.42;
+  pointer-events: none;
+}
+:root[data-theme="light"] .ftcard-bg {
+  opacity: 0.28;
+}
+#fantubeMode .ftcard-handle,
+#fantubeMode .ftcard-subtitle {
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .ftcard-bg {
+    transition: opacity 0.25s;
+  }
+  #fantubeMode .ftcard:hover .ftcard-bg {
+    opacity: 0.6;
+  }
+}
+#scheduleMode .sched-cal-col,
+#scheduleMode .sched-list-col {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.035));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+#scheduleMode .cal-grid {
+  gap: 4px;
+}
+#scheduleMode .cal-day-header {
+  border: 0;
+  font-size: 0.7rem;
+}
+#scheduleMode .cal-grid .cal-cell {
+  min-height: 86px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: none;
+}
+#scheduleMode .cal-grid .cal-cell.other-month {
+  background: transparent;
+}
+#scheduleMode .cal-grid .cal-cell.today {
+  background: rgba(var(--accent-rgb), 0.12);
+}
+#scheduleMode .cal-grid .cal-cell.selected {
+  border-color: rgba(var(--accent-rgb), 0.75);
+}
+#scheduleMode .cal-cell .cal-event-pill {
+  border-radius: 2px 6px 6px 2px;
+  background-color: var(--fill);
+}
+#scheduleMode .sched-list .sched-item {
+  margin: 0 0 8px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+#scheduleMode .sched-item-bar {
+  border-radius: 999px;
+}
+#scheduleMode .sched-item-link,
+#scheduleMode .cal-nav-btn {
+  border-color: transparent;
+  border-radius: 999px;
+  background: var(--fill);
+}
+:root[data-theme="light"] #scheduleMode .sched-cal-col,
+:root[data-theme="light"] #scheduleMode .sched-list-col {
+  border-color: rgba(20, 24, 36, 0.08);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 18px rgba(30, 36, 56, 0.07), inset 0 1px 0 #fff;
+}
+:root[data-theme="light"] #scheduleMode .cal-grid .cal-cell:not(.other-month):not(.today),
+:root[data-theme="light"] #scheduleMode .sched-list .sched-item {
+  border-color: rgba(20, 24, 36, 0.05);
+  background: rgba(255, 255, 255, 0.7);
+}
+:root[data-theme="light"] #scheduleMode .cal-grid .cal-cell.selected {
+  border-color: rgba(var(--accent-rgb), 0.75);
+}
+@media (hover: hover) {
+  #scheduleMode .cal-grid .cal-cell:hover {
+    background: var(--fill);
+  }
+}
+@media (max-width: 700px) {
+  #scheduleMode .cal-grid {
+    gap: 3px;
+  }
+  #scheduleMode .cal-grid .cal-cell {
+    min-height: 52px;
+    padding: 4px 2px;
+    align-items: center;
+    border-radius: 10px;
+  }
+  #scheduleMode .cal-cell .cal-event-pill {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 2px 1px 0;
+    padding: 0;
+    border-left-width: 6px;
+    border-radius: 50%;
+    font-size: 0;
+  }
+  #scheduleMode .cal-cell .cal-event-pill.type-anniv {
+    border-left-width: 0;
+  }
+  #scheduleMode .cal-more-badge {
+    display: none;
+  }
 }
 </style>
   
@@ -7729,7 +7830,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
       <p class="tagline" id="headerTagline">리센느 영상 모아보기 SCENE-FLIX</p>
     </header>
 
-    <div class="song-nav-outer lg-on lg-nolens">
+    <div class="song-nav-outer">
       <div class="sb-head">
         <button
           class="sb-toggle btn-base"
@@ -8051,7 +8152,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
 
     <div id="subSidebarOverlay"></div>
 
-    <div id="subSidebar" class="lg-on lg-nolens">
+    <div id="subSidebar">
       <div class="sub-sidebar-header">
         <div class="sub-sidebar-label" id="subSidebarLabel">필터</div>
       </div>
@@ -9540,6 +9641,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
         const image = event.target;
         if (!(image instanceof HTMLImageElement)) return;
         if (image.dataset.image === "video") _thumbnailFallback(image);
+        else if (image.dataset.image === "avatarbg") image.remove();
         else if (image.dataset.image === "avatar" && image.parentElement) {
           image.parentElement.classList.add("ftcard-avatar-placeholder");
           image.parentElement.textContent = "▶";
@@ -24489,6 +24591,7 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
             ? `<span class="ftcard-tags">${ch.tags.map((tag) => `<span class="ftcard-tag">#${_escHtml(tag)}</span>`).join("")}</span>`
             : "";
         return `<a class="ftcard" href="${_escHtml(ch.url)}" target="_blank" rel="noopener noreferrer" style="animation-delay:${delay}">
+    ${avatarUrl ? `<img class="ftcard-bg" src="${_escHtml(avatarUrl)}" alt="" aria-hidden="true" loading="lazy" decoding="async" data-image="avatarbg">` : ""}
     <div class="ftcard-avatar-wrap">
       <div class="ftcard-avatar">${avatarHtml}</div>
     </div>
