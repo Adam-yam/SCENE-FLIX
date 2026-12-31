@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T09:58:44Z",
+  "updated": "2026-12-31T15:58:40Z",
   "events": [
     {
       "id": "1161982",
@@ -113,6 +113,15 @@
       "endTimeHidden": true
     },
     {
+      "id": "6b1bc230cec03038848ccd89",
+      "date": "2027-02-19",
+      "time": "",
+      "title": "2027 RESCENE CONCERT IN SEOUL <NOTES : BLOOMING>",
+      "detail": "",
+      "type": "concert",
+      "source": "mnetplus"
+    },
+    {
       "id": "1141362",
       "date": "2027-02-20",
       "time": "",
@@ -140,6 +149,51 @@
       "allDay": true,
       "start": "2027-02-21T00:00:00+09:00",
       "end": "2027-02-21T00:00:00+09:00",
+      "endTimeHidden": true
+    },
+    {
+      "id": "730672",
+      "date": "2027-03-01",
+      "time": "",
+      "title": "'YoYo' 발매 3주년",
+      "detail": "",
+      "type": "event",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/01528e04",
+      "location": "",
+      "allDay": true,
+      "start": "2027-03-01T00:00:00+09:00",
+      "end": "2027-03-01T00:00:00+09:00",
+      "endTimeHidden": true
+    },
+    {
+      "id": "730747",
+      "date": "2027-03-26",
+      "time": "",
+      "title": "<Re:Scene> 발매 3주년",
+      "detail": "",
+      "type": "event",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/ce4f9a29",
+      "location": "",
+      "allDay": true,
+      "start": "2027-03-26T00:00:00+09:00",
+      "end": "2027-03-26T00:00:00+09:00",
+      "endTimeHidden": true
+    },
+    {
+      "id": "1063295",
+      "date": "2027-03-26",
+      "time": "",
+      "title": "RESCENE 데뷔 3주년",
+      "detail": "",
+      "type": "event",
+      "source": "blip",
+      "link": "https://s.blip.kr/s/e7ab672e",
+      "location": "",
+      "allDay": true,
+      "start": "2027-03-26T00:00:00+09:00",
+      "end": "2027-03-26T00:00:00+09:00",
       "endTimeHidden": true
     }
   ]
