@@ -7274,6 +7274,79 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
     display: none;
   }
 }
+#shortsGrid {
+  gap: 12px;
+}
+#shortsGrid .shorts-card {
+  position: relative;
+  border: 0;
+  border-radius: 18px;
+  background: var(--dim);
+  contain-intrinsic-size: auto 320px;
+}
+#shortsGrid .shorts-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+#shortsGrid .shorts-body {
+  position: absolute;
+  inset: auto 0 0;
+  gap: 4px;
+  padding: 48px 12px 12px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.86));
+}
+#shortsGrid .shorts-card .shorts-title {
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+#shortsGrid .shorts-card .shorts-date {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.64rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#shortsGrid .shorts-date b {
+  color: #fff;
+  font-weight: 600;
+}
+#shortsGrid .shorts-skel {
+  aspect-ratio: 9/16;
+  border: 0;
+  border-radius: 18px;
+}
+#shortsGrid .shorts-skel::after {
+  display: none;
+}
+@media (hover: hover) {
+  #shortsGrid .play-ring {
+    opacity: 0;
+  }
+  #shortsGrid .shorts-card:hover .play-ring {
+    opacity: 1;
+  }
+}
+@media (min-width: 701px) {
+  #shortsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+}
+@media (max-width: 700px) {
+  #shortsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #shortsGrid .play-ring {
+    display: none;
+  }
+}
 </style>
   
 
@@ -30265,11 +30338,10 @@ body:has(#bookmarkBackupDialog[open]) { overflow: hidden; }
         <img ${_shortsThumbAttributes(item.vid)}>
         ${_PLAY_RING_SVG}
         ${watchedBadgeHtml(item.vid)}
-        ${label ? `<span class="shorts-channel-badge">${_kwHl(label, hlq)}</span>` : ""}
       </div>
       <div class="shorts-body">
         <div class="shorts-title">${title || _escHtml(item.vid)}</div>
-        ${date ? `<div class="shorts-date">${_escHtml(date)}</div>` : ""}
+        <div class="shorts-date">${[label ? `<b>${_kwHl(label, hlq)}</b>` : "", _escHtml(date)].filter(Boolean).join(" · ")}</div>
       </div>`;
           grid.appendChild(card);
           _observeShortsThumb(card.querySelector("img"));
